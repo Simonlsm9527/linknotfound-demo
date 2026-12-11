@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>活力缤纷大铁柱</title>
 <style>
 /* ============================================================
@@ -30,7 +31,7 @@ body {
 }
 #ui-inventory {
   width: 160px; height: 720px; flex-shrink: 0;
-  background-image: url('images/ui-inventory-bg.png'); background-size: cover;
+  background-image: url('../shared/images/ui-inventory-bg.webp'); background-size: cover;
   border-left: 2px solid #000;
   display: flex; flex-direction: column; align-items: center;
   padding: 15px 0; gap: 15px;
@@ -45,11 +46,11 @@ body {
   background-size: cover; background-position: center; background-repeat: no-repeat;
 }
 .room.active-room { display: block; }
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
-#room-D { background-image: url('images/room-D-bg.png'); }
-#room-E { background-image: url('images/room-E-bg.png'); }
+#room-A { background-image: url('images/room-A-bg.webp'); }
+#room-B { background-image: url('images/room-B-bg.webp'); }
+#room-C { background-image: url('images/room-C-bg.webp'); }
+#room-D { background-image: url('images/room-D-bg.webp'); }
+#room-E { background-image: url('images/room-E-bg.webp'); }
 
 /* 实体基类 */
 .entity {
@@ -87,8 +88,8 @@ body {
 }
 .nav-btn:hover { filter: brightness(1.2); }
 .nav-btn.visible { display: block; }
-#nav-left  { left: 12px;  background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left: 12px;  background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* 物品栏 */
 .inv-slot { width: 120px; height: 120px; background: rgba(0,0,0,0.3); border: 2px solid #333;
@@ -374,10 +375,10 @@ body {
 }
 
 /* 自定义鼠标指针系统 */
-#game-container { cursor: url('images/cursor-default.png') 2 2, auto; }
-.inv-item { cursor: url('images/cursor-grab.png') 16 16, grab; }
+#game-container { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
+.inv-item { cursor: url('../shared/images/cursor-grab.png') 16 16, grab; }
 /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 #drag-cursor-follower {
   position: fixed; pointer-events: none; z-index: 99999;
@@ -401,10 +402,10 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
   transition: background-image 0.3s ease;
   z-index: 50;
 }
-#room-B .tower-body { background-image: url('images/tower.png'); }
-#room-C .tower-body { background-image: url('images/tower.png'); }
-#room-D .tower-body { background-image: url('images/tower.png'); }
-#room-E .tower-body { background-image: url('images/tower.png'); }
+#room-B .tower-body { background-image: url('images/tower.webp'); }
+#room-C .tower-body { background-image: url('images/tower.webp'); }
+#room-D .tower-body { background-image: url('images/tower.webp'); }
+#room-E .tower-body { background-image: url('images/tower.webp'); }
 /* 塔闪白 (B-D) */
 @keyframes flashWhite {
   0%, 100% { filter: brightness(1); }
@@ -433,11 +434,11 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 .pillar:active { }
 .pillar.disabled { pointer-events: none; opacity: 0.6; }
 
-.pillar-red    { left: 160px; background-image: url('images/pillar-red.png'); }
-.pillar-yellow { left: 336px; background-image: url('images/pillar-yellow.png'); }
-.pillar-blue   { left: 512px; background-image: url('images/pillar-blue.png'); }
-.pillar-green  { left: 688px; background-image: url('images/pillar-green.png'); }
-.pillar-purple { left: 864px; background-image: url('images/pillar-purple.png'); }
+.pillar-red    { left: 160px; background-image: url('images/pillar-red.webp'); }
+.pillar-yellow { left: 336px; background-image: url('images/pillar-yellow.webp'); }
+.pillar-blue   { left: 512px; background-image: url('images/pillar-blue.webp'); }
+.pillar-green  { left: 688px; background-image: url('images/pillar-green.webp'); }
+.pillar-purple { left: 864px; background-image: url('images/pillar-purple.webp'); }
 
 /* NPC1 — MJ 主播 */
 #entity-mj {
@@ -447,19 +448,19 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 .npc-chaos {
   left: 420px; top: 300px;
   width: 280px; height: 400px;
-  background-image: url('images/npc-mj-chaos.png');
+  background-image: url('images/npc-mj-chaos.webp');
 }
 .npc-calm {
   left: 400px; top: 260px;
   width: 336px; height: 480px;
-  background-image: url('images/npc-mj-calm.png');
+  background-image: url('images/npc-mj-calm.webp');
 }
 
 /* NPC2 — 灰色路障石墩 */
 .entity-grey-pillar {
   left: 50px; top: 580px;
   width: 105px; height: 135px;
-  background-image: url('images/npc-pillar.png');
+  background-image: url('images/npc-pillar.webp');
   border-radius: 4px;
   z-index: 55;
 }
@@ -514,7 +515,7 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 #pickup-confirm-btn {
   padding: 10px 40px;
   background: #8b5cf6; border: none; border-radius: 8px;
-  color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
+  color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
 }
 #pickup-confirm-btn:hover { background: #7c3aed; }
 
@@ -553,7 +554,7 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
@@ -581,12 +582,12 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 
 <!-- 音频 -->
 <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
-<audio id="sfx-click" src="audio/sfx-click.mp3" preload="auto"></audio>
-<audio id="sfx-nav" src="audio/sfx-nav.mp3" preload="auto"></audio>
-<audio id="sfx-success" src="audio/sfx-success.mp3" preload="auto"></audio>
-<audio id="sfx-fail" src="audio/sfx-fail.mp3" preload="auto"></audio>
-<audio id="sfx-dialog" src="audio/sfx-dialog.mp3" preload="auto"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.mp3" preload="auto"></audio>
+<audio id="sfx-click" src="../shared/audio/sfx-click.wav" preload="auto"></audio>
+<audio id="sfx-nav" src="../shared/audio/sfx-nav.wav" preload="auto"></audio>
+<audio id="sfx-success" src="../shared/audio/sfx-success.wav" preload="auto"></audio>
+<audio id="sfx-fail" src="../shared/audio/sfx-fail.wav" preload="auto"></audio>
+<audio id="sfx-dialog" src="../shared/audio/sfx-dialogue.wav" preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
 <audio id="sfx-color-red"    src="audio/sfx-color-red.mp3"    preload="auto"></audio>
 <audio id="sfx-color-yellow" src="audio/sfx-color-yellow.mp3" preload="auto"></audio>
 <audio id="sfx-color-blue"   src="audio/sfx-color-blue.mp3"   preload="auto"></audio>
@@ -1091,7 +1092,7 @@ function showDialogPersistent(text, callback) {
   if (dialogTimer) clearTimeout(dialogTimer);
   box.textContent = text;
   box.classList.add('visible');
-  box.style.cursor = "url('images/cursor-default.png') 2 2, auto";
+  box.style.cursor = "url('../shared/images/cursor-default.png') 2 2, auto";
   playSound('dialog');
   document.getElementById('dialog-lock').classList.add('show');
   dialogClickCallback = callback || null;
@@ -1194,10 +1195,10 @@ function updateRoomVisuals() {
 
     if (puzzle.solved) {
       towerEl.classList.add('solved');
-      towerEl.style.backgroundImage = "url('images/tower-solved.png')";
+      towerEl.style.backgroundImage = "url('images/tower-solved.webp')";
     } else {
       towerEl.classList.remove('solved');
-      towerEl.style.backgroundImage = "url('images/tower.png')";
+      towerEl.style.backgroundImage = "url('images/tower.webp')";
       pillars.forEach(p => p.classList.remove('disabled'));
     }
   });
@@ -1261,11 +1262,11 @@ async function activateTower(roomLetter) {
   puzzle.showing = true;
 
   const towerEl = document.getElementById('tower-' + roomLetter);
-  const baseImage = "url('images/tower.png')";
+  const baseImage = "url('images/tower.webp')";
 
   // 显示颜色序列 — 通过图片切换实现变色
   for (const color of puzzle.colorSequence) {
-    towerEl.style.backgroundImage = "url('images/tower-" + color + ".png')";
+    towerEl.style.backgroundImage = "url('images/tower-" + color + ".webp')";
     playColorSound(color);
     await sleep(1000);
   }
@@ -1302,13 +1303,13 @@ function onClickPillar(roomLetter, color) {
     puzzle.solved = true;
     const towerEl = document.getElementById('tower-' + roomLetter);
     towerEl.classList.add('solved');
-    towerEl.style.backgroundImage = "url('images/tower-solved.png')";
+    towerEl.style.backgroundImage = "url('images/tower-solved.webp')";
     playSound('success');
     updateNavVisibility();
     updateNPC1Sprite();
     updateGreyBubbles();
     if (roomLetter === 'E') {
-      document.getElementById('room-A').style.backgroundImage = "url('images/room-A-bg-solved.png')";
+      document.getElementById('room-A').style.backgroundImage = "url('images/room-A-bg-solved.webp')";
     }
   }
   // 部分正确：等待继续输入（不做额外反馈）
@@ -1421,7 +1422,7 @@ function renderInventory() {
     const itemDiv = document.createElement('div');
     itemDiv.className = 'inv-item';
     itemDiv.setAttribute('data-item-id', item.id);
-    itemDiv.style.backgroundImage = "url('images/item-" + item.id + ".png')";
+    itemDiv.style.backgroundImage = "url('images/item-" + item.id + ".webp')";
     itemDiv.addEventListener('mousedown', startManualDrag);
     itemDiv.addEventListener('touchstart', touchStart, { passive: false });
     slot.appendChild(itemDiv);
@@ -1445,8 +1446,8 @@ const RETURN_ITEM_ID = 'ai-glasses';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -1482,7 +1483,7 @@ function renderBackpack() {
     if (i < state.backpack.length) {
       const item = document.createElement('div');
       item.className = 'bp-item';
-      item.style.backgroundImage = "url('images/item-" + state.backpack[i] + ".png')";
+      item.style.backgroundImage = "url('images/item-" + state.backpack[i] + ".webp')";
       slot.appendChild(item);
     }
   });
@@ -1506,7 +1507,7 @@ function showPickupModal(itemId) {
   const img = document.getElementById('pickup-item-img');
   const name = document.getElementById('pickup-item-name');
 
-  img.style.backgroundImage = "url('images/item-" + itemId + ".png')";
+  img.style.backgroundImage = "url('images/item-" + itemId + ".webp')";
   name.textContent = 'AI智能眼镜';
   overlay.classList.add('visible');
 }
@@ -1573,12 +1574,18 @@ function loadSettings() {
 let dragCursorFollower = null;
 let dragState = null;
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
   if (!dragCursorFollower) {
     dragCursorFollower = document.createElement('div');
     dragCursorFollower.id = 'drag-cursor-follower';
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
     document.body.appendChild(dragCursorFollower);
+    dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
   }
 }
 function removeCursorFollower() { if (dragCursorFollower) { dragCursorFollower.remove(); dragCursorFollower = null; } }
@@ -1599,7 +1606,7 @@ function startManualDrag(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: none; transform: translate(-50%, -50%);
+    opacity: 0.85; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};
   `;
   document.body.appendChild(clone);
   dragState = { itemId: itemEl.getAttribute('data-item-id'), sourceEl: itemEl, startX: e.clientX, startY: e.clientY, started: false, clone };
@@ -1688,7 +1695,7 @@ let isDraggingInventory = false, invScrollStartY = 0, invScrollTop = 0;
   inv.addEventListener('mousedown', function(ev) {
     if (ev.target.classList.contains('inv-item')) return;
     isDraggingInventory = true; invScrollStartY = ev.clientY; invScrollTop = inv.scrollTop;
-    inv.style.cursor = 'url(images/cursor-grabbing.png) 16 16, grabbing';
+    inv.style.cursor = 'url(../shared/images/cursor-grabbing.png) 16 16, grabbing';
     ev.preventDefault();
   });
   document.addEventListener('mousemove', function(ev) {
@@ -1721,7 +1728,7 @@ function touchStart(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: none; transform: translate(-50%, -50%);
+    opacity: 0.85; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};
   `;
   document.body.appendChild(touchGhost);
   e.preventDefault();

@@ -1,0 +1,13 @@
+/* 全局字体：OPPO Sans M */
+@font-face {
+  font-family: 'OPPO Sans';
+  src: url('fonts/OPPOSans-M.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* 覆盖页面内所有文字（位图里的文字不受影响） */
+*,
+*::before,
+*::after {
+  font-family: 'OPPO Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+}

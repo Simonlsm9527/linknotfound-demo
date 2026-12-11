@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>铝人世界</title>
 <style>
     /* 基础布局 */
@@ -13,7 +14,7 @@
 
     /* 1. 游戏容器默认指针 — 箭头 */
     #game-container {
-        cursor: url('images/cursor-default.png') 2 2, auto;
+        cursor: url('../shared/images/cursor-default.png') 2 2, auto;
     }
 
     /* 2. 可点击交互元素 — 统一使用默认指针 */
@@ -25,28 +26,28 @@
     #settings-link-btn,
     #backpack-close-btn,
     #settings-overlay {
-        cursor: url('images/cursor-default.png') 2 2, auto;
+        cursor: url('../shared/images/cursor-default.png') 2 2, auto;
     }
 
     /* 3. 接受拖放的区域 — 实体 NPC、拼装槽位 */
     .assemble-slot,
     .entity[ondragover] {
-        cursor: url('images/cursor-default.png') 2 2, auto;
+        cursor: url('../shared/images/cursor-default.png') 2 2, auto;
     }
 
     /* 4. 音量滑块轨道与滑块 */
     .volume-row input[type="range"],
     .volume-row input[type="range"]::-webkit-slider-thumb {
-        cursor: url('images/cursor-default.png') 2 2, auto;
+        cursor: url('../shared/images/cursor-default.png') 2 2, auto;
     }
 
     /* 5. 可拖拽物品 — 张开的手（grab 回退） */
     .inv-item {
-        cursor: url('images/cursor-grab.png') 16 16, grab;
+        cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
     }
 
     /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-    button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+    button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
     /* 6. 拖拽进行中 — 隐藏系统光标，由 JS 光标跟随器接管 */
     html.dragging,
     body.dragging,
@@ -94,7 +95,7 @@
         position: absolute; 
         right: 0; 
         top: 0; 
-        background-image: url('images/ui-inventory-bg.png'); 
+        background-image: url('../shared/images/ui-inventory-bg.webp'); 
         background-size: cover; 
         border-left: 2px solid #000; 
         display: flex; 
@@ -118,8 +119,8 @@
     /* 导航与对话框 */
     .nav-btn { position: absolute; top: 335px; width: 50px; height: 60px; z-index: 100; display: flex; justify-content: center; align-items: center; color: transparent; background-size: contain; background-repeat: no-repeat; background-position: center; opacity: 0.7; }
     .nav-btn:hover { filter: brightness(1.2); }
-    #nav-left { left: 15px; background-image: url('images/nav-left.png'); }
-    #nav-right { right: 15px; background-image: url('images/nav-right.png'); }
+    #nav-left { left: 15px; background-image: url('../shared/images/nav-left.webp'); }
+    #nav-right { right: 15px; background-image: url('../shared/images/nav-right.webp'); }
     
     #dialog-box { position: absolute; bottom: 40px; left: 160px; width: 800px; min-height: 70px; background: rgba(255,255,255,0.95); border: 3px solid #333; border-radius: 15px; padding: 20px; box-sizing: border-box; font-size: 20px; color: #000; display: none; z-index: 10001; pointer-events: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.5); text-align: center; }
     /* 对话框模态锁：对话框显示期间锁定整个游戏界面，仅对话框本身可点击 */
@@ -135,41 +136,41 @@
     .clickable:hover { filter: brightness(1.2); }
     
     /* 房间A 元素 */
-    #room-A { background-image: url('images/room-A-bg.png'); }
-    #doctor { width: 480px; height: 750px; left: 305px; top: 150px; background-image: url('images/doctor.png'); }
-    #counter-a { width: 1120px; height: 320px; left: 0px; top: 450px; background-image: url('images/counter-a.png'); z-index: 5; }
-    #head-desk { width: 200px; height: 200px; left: 250px; top: 340px; background-image: url('images/head.png'); z-index: 10; }
-    #dog-a { width: 120px; height: 120px; left: 730px; top: 390px; background-image: url('images/dog-a.png'); display: none; z-index: 10; }
-    #voice-unit { width: 60px; height: 60px; left: 660px; top: 450px; background-image: url('images/voice.png'); display: none; z-index: 10; }
+    #room-A { background-image: url('images/room-A-bg.webp'); }
+    #doctor { width: 480px; height: 750px; left: 305px; top: 150px; background-image: url('images/doctor.webp'); }
+    #counter-a { width: 1120px; height: 320px; left: 0px; top: 450px; background-image: url('images/counter-a.webp'); z-index: 5; }
+    #head-desk { width: 200px; height: 200px; left: 250px; top: 340px; background-image: url('images/head.webp'); z-index: 10; }
+    #dog-a { width: 120px; height: 120px; left: 730px; top: 390px; background-image: url('images/dog-a.webp'); display: none; z-index: 10; }
+    #voice-unit { width: 60px; height: 60px; left: 660px; top: 450px; background-image: url('images/voice.webp'); display: none; z-index: 10; }
     
     /* 房间B 元素 */
-    #room-B { background-image: url('images/room-B-bg.png'); }
-    #bassist { width: 300px; height: 300px; left: 150px; top: 250px; background-image: url('images/bassist.png'); }
-    #drummer { width: 280px; height: 280px; left: 420px; top: 170px; background-image: url('images/drummer.png'); }
-    #guitarist { width: 300px; height: 300px; left: 650px; top: 250px; background-image: url('images/guitarist.png'); }
-    #singer-broken { width: 150px; height: 180px; left: 455px; top: 450px; background-image: url('images/singer-broken.png'); }
-    #singer-full { width: 330px; height: 330px; left: 350px; top: 270px; background-image: url('images/singer-full.png'); display: none; z-index: 10; }
+    #room-B { background-image: url('images/room-B-bg.webp'); }
+    #bassist { width: 300px; height: 300px; left: 150px; top: 250px; background-image: url('images/bassist.webp'); }
+    #drummer { width: 280px; height: 280px; left: 420px; top: 170px; background-image: url('images/drummer.webp'); }
+    #guitarist { width: 300px; height: 300px; left: 650px; top: 250px; background-image: url('images/guitarist.webp'); }
+    #singer-broken { width: 150px; height: 180px; left: 455px; top: 450px; background-image: url('images/singer-broken.webp'); }
+    #singer-full { width: 330px; height: 330px; left: 350px; top: 270px; background-image: url('images/singer-full.webp'); display: none; z-index: 10; }
     
     /* 房间C 元素 */
-    #room-C { background-image: url('images/room-C-bg.png'); }
-    #shopkeeper { width: 315px; height: 495px; left: 400px; top: 216px; background-image: url('images/shopkeeper.png'); }
-    #counter-c { width: 1120px; height: 320px; left: 0px; top: 400px; background-image: url('images/counter-c.png'); z-index: 5; }
+    #room-C { background-image: url('images/room-C-bg.webp'); }
+    #shopkeeper { width: 315px; height: 495px; left: 400px; top: 216px; background-image: url('images/shopkeeper.webp'); }
+    #counter-c { width: 1120px; height: 320px; left: 0px; top: 400px; background-image: url('images/counter-c.webp'); z-index: 5; }
     .drone-red { width: 75px; height: 75px; z-index: 10; }
-    #drone-r1 { left: 366px; top: 301px; background-image: url('images/drone-r1.png'); }
-    #drone-r2 { left: 820px; top: 303px; background-image: url('images/drone-r2.png'); }
-    #drone-r3 { left: 300px; top: 480px; background-image: url('images/drone-r3.png'); }
-    #leg-l { width: 120px; height: 300px; left: 500px; top: 380px; background-image: url('images/leg-l.png'); display: none; z-index: 10; }
+    #drone-r1 { left: 366px; top: 301px; background-image: url('images/drone-r1.webp'); }
+    #drone-r2 { left: 820px; top: 303px; background-image: url('images/drone-r2.webp'); }
+    #drone-r3 { left: 300px; top: 480px; background-image: url('images/drone-r3.webp'); }
+    #leg-l { width: 120px; height: 300px; left: 500px; top: 380px; background-image: url('images/leg-l.webp'); display: none; z-index: 10; }
     
     /* 房间D 元素 */
-    #room-D { background-image: url('images/room-D-bg.png'); }
-    .dog-d { width: 120px; height: 120px; top: 366px; background-image: url('images/dog-d.png'); }
+    #room-D { background-image: url('images/room-D-bg.webp'); }
+    .dog-d { width: 120px; height: 120px; top: 366px; background-image: url('images/dog-a.webp'); }
     #dog-d1 { left: 140px; } #dog-d2 { left: 320px; } #dog-d3 { left: 500px; } #dog-d4 { left: 680px; } #dog-d5 { left: 860px; }
-    .coin-drop { width: 45px; height: 45px; top: 466px; display: none; background-image: url('images/coin.png'); }
+    .coin-drop { width: 45px; height: 45px; top: 466px; display: none; background-image: url('images/coin.webp'); }
     #coin-1 { left: 135px; } #coin-2 { left: 315px; } #coin-3 { left: 495px; } #coin-5 { left: 855px; }
-    #body-drop { width: 120px; height: 150px; left: 680px; top: 336px; background-image: url('images/body.png'); display: none; }
+    #body-drop { width: 120px; height: 150px; left: 680px; top: 336px; background-image: url('images/body.webp'); display: none; }
     
     /* 拼装房间 */
-    #room-Assemble { background-image: url('images/room-Assemble-bg.png'); }
+    #room-Assemble { background-image: url('images/room-Assemble-bg.webp'); }
     .assemble-slot { width: 120px; height: 120px; border: 1px dashed #aaa; position: absolute; display: flex; justify-content: center; align-items: center; color: #aaa; font-size: 16px; background-size: contain; background-repeat: no-repeat; background-position: center; }
     #slot-head { left: 500px; top: 100px; }
     #slot-body { left: 500px; top: 220px; height: 180px; }
@@ -178,9 +179,9 @@
     #slot-leg-l { left: 440px; top: 400px; height: 150px; }
     /* 已存在的部件 */
     .part-exist { border: none; color: transparent; }
-    #part-leg-r { left: 560px; top: 400px; height: 150px; background-image: url('images/part-leg-r.png'); }
-    #part-foot-l { left: 440px; top: 550px; height: 150px; background-image: url('images/part-foot-l.png'); }
-    #part-foot-r { left: 560px; top: 550px; height: 150px; background-image: url('images/part-foot-r.png'); }
+    #part-leg-r { left: 560px; top: 400px; height: 150px; background-image: url('images/part-leg-r.webp'); }
+    #part-foot-l { left: 440px; top: 550px; height: 150px; background-image: url('images/part-foot-l.webp'); }
+    #part-foot-r { left: 560px; top: 550px; height: 150px; background-image: url('images/part-foot-r.webp'); }
     #btn-back { position: absolute; top: 20px; left: 20px; padding: 10px 20px; background: #fff; font-weight: bold; font-size: 18px; border-radius: 5px; z-index: 100; }
 
     /* ========== 设置按钮与面板 ========== */
@@ -459,7 +460,7 @@
     #pickup-confirm-btn {
       padding: 10px 40px;
       background: #8B4513; border: none; border-radius: 8px;
-      color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
+      color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
     }
     #pickup-confirm-btn:hover { background: #A0522D; }
 
@@ -498,7 +499,7 @@
       color: #ddd;
       font-size: 15px;
       letter-spacing: 2px;
-      cursor: url('images/cursor-default.png') 2 2, auto;
+      cursor: url('../shared/images/cursor-default.png') 2 2, auto;
       transition: background 0.2s, color 0.2s;
     }
     #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
@@ -526,13 +527,7 @@
 <!-- 音频资源预加载 -->
 <audio id="bgm" src="audio/bgm.mp3" loop></audio>
 <audio id="bgm2" src="audio/bgm2.mp3" loop></audio>
-<audio id="sfx-drum" src="audio/drum.mp3"></audio>
-<audio id="sfx-guitar" src="audio/guitar.mp3"></audio>
-<audio id="sfx-bass" src="audio/bass.mp3"></audio>
-<audio id="sfx-dog" src="audio/dog.mp3"></audio>
-<audio id="sfx-coin" src="audio/coin.mp3"></audio>
-<audio id="sfx-sing" src="audio/sing.mp3"></audio>
-<audio id="sfx-success" src="audio/success.mp3"></audio>
+<audio id="sfx-success" src="../shared/audio/sfx-success.wav"></audio>
 
 <div id="game-container">
     <div id="room-area">
@@ -1013,17 +1008,27 @@ function getCount(id) {
     return item ? item.count : 0;
 }
 
+// 合并重复美术：这些道具 id 直接复用场景/部件的图片，不再使用 item-<id>.webp
+const ITEM_IMAGE_OVERRIDES = {
+    'body': 'images/body.webp',
+    'head': 'images/head.webp',
+    'coin': 'images/coin.webp'
+};
+function itemImageURL(id) {
+    return ITEM_IMAGE_OVERRIDES[id] || `images/item-${id}.webp`;
+}
+
 function renderInventory() {
     const invDiv = document.getElementById('ui-inventory');
     invDiv.innerHTML = '';
     state.inventory.forEach(item => {
         let slot = document.createElement('div');
         slot.className = 'inv-slot';
-        
+
         let itemDiv = document.createElement('div');
         itemDiv.className = 'inv-item';
         itemDiv.dataset.id = item.id;
-        itemDiv.style.backgroundImage = `url('images/item-${item.id}.png')`;
+        itemDiv.style.backgroundImage = `url('${itemImageURL(item.id)}')`;
         itemDiv.onmousedown = startManualDrag;
         // 移动端触摸拖拽（与上面的鼠标链路并存，互不干扰）
         itemDiv.addEventListener('touchstart', touchStart, { passive: false });
@@ -1051,8 +1056,8 @@ const RETURN_ITEM_ID = 'dog';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -1086,7 +1091,7 @@ function renderBackpack() {
         if (i >= slots.length) return;
         const item = document.createElement('div');
         item.className = 'bp-item';
-        item.style.backgroundImage = `url('images/item-${id}.png')`;
+        item.style.backgroundImage = `url('${itemImageURL(id)}')`;
         slots[i].appendChild(item);
         slots[i].classList.add('filled');
     });
@@ -1102,7 +1107,7 @@ function toggleBackpack() {
 // --- 道具拾取弹窗 ---
 function showPickupModal(itemId, itemName) {
     pendingPickupItem = itemId;
-    document.getElementById('pickup-item-img').style.backgroundImage = `url('images/item-${itemId}.png')`;
+    document.getElementById('pickup-item-img').style.backgroundImage = `url('${itemImageURL(itemId)}')`;
     document.getElementById('pickup-item-name').textContent = itemName;
     document.getElementById('pickup-overlay').classList.add('visible');
 }
@@ -1119,18 +1124,24 @@ function confirmPickup() {
 let dragCursorFollower = null;
 let dragState = null;
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
     if (!dragCursorFollower) {
         dragCursorFollower = document.createElement('div');
         dragCursorFollower.id = 'drag-cursor-follower';
-        dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+        dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
         document.body.appendChild(dragCursorFollower);
+        dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
     }
 }
 
 function updateFollowerCursor(overDropTarget) {
     if (!dragCursorFollower) return;
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
 }
 
 function removeCursorFollower() {
@@ -1166,7 +1177,7 @@ function startManualDrag(e) {
         background-image: ${itemEl.style.backgroundImage};
         background-size: contain; background-repeat: no-repeat; background-position: center;
         opacity: 0.85; display: none;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%)${dragGhostRotation()};
     `;
     document.body.appendChild(clone);
 
@@ -1285,7 +1296,7 @@ function touchStart(ev) {
         background-image: ${itemEl.style.backgroundImage};
         background-size: contain; background-repeat: no-repeat; background-position: center;
         opacity: 0.85;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%)${dragGhostRotation()};
     `;
     touchGhost.style.left = touch.clientX + 'px';
     touchGhost.style.top = touch.clientY + 'px';
@@ -1477,7 +1488,7 @@ function handleDrop(itemId, targetId, targetElement) {
         let requiredPart = targetId.replace('slot-', '');
         if (itemId === requiredPart) {
             removeItem(itemId);
-            targetElement.style.backgroundImage = `url('images/item-${itemId}.png')`;
+            targetElement.style.backgroundImage = `url('${itemImageURL(itemId)}')`;
             targetElement.style.border = '2px solid #fff';
             targetElement.ondragover = null;
             state.assembledCount++;
@@ -1566,7 +1577,7 @@ inventoryEle.addEventListener('mousedown', (e) => {
     if (e.target.classList.contains('inv-item')) return;
     
     isDraggingInventory = true;
-    inventoryEle.style.cursor = 'url(images/cursor-grabbing.png) 16 16, grabbing';
+    inventoryEle.style.cursor = 'url(../shared/images/cursor-grabbing.png) 16 16, grabbing';
     startY = e.clientY;
     scrollTop = inventoryEle.scrollTop;
 });

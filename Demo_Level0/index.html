@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>嘉豪旺岗</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,7 +19,7 @@ body {
   width: 1280px; height: 720px;
   background: #222; overflow: hidden;
   box-shadow: 0 0 20px rgba(0,0,0,0.8);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 
 /* ==== 场景区域 1120×720 ==== */
@@ -29,26 +30,22 @@ body {
   width: 1120px; height: 720px;
   background-size: cover; background-position: center; background-repeat: no-repeat; }
 .room.active-room { display: block; }
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
-#room-D { background-image: url('images/room-D-bg.png'); }
-#room-E { background-image: url('images/room-E-bg.png'); }
+#room-A, #room-B, #room-C, #room-D, #room-E { background-image: url('images/room-bg.webp'); }
 
 /* 实体 */
 .entity { position: absolute; background-size: contain; background-repeat: no-repeat; background-position: center; }
-.clickable { transition: filter 0.2s; cursor: url('images/cursor-default.png') 2 2, auto; }
+.clickable { transition: filter 0.2s; cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 .clickable:hover { filter: brightness(1.2); }
 /* NPC 贴图 */
-#npc-1 { background-image: url('images/npc-1.png'); }
-#npc-2 { background-image: url('images/npc-2.png'); }
-#npc-3 { background-image: url('images/npc-3.png'); }
-#npc-4 { background-image: url('images/npc-4.png'); }
-#npc-5 { background-image: url('images/npc-5.png'); }
-#npc-6 { background-image: url('images/npc-6.png'); }
-#npc-7 { background-image: url('images/npc-7.png'); }
-#npc-8 { background-image: url('images/npc-8.png'); }
-#npc-9 { background-image: url('images/npc-9.png'); }
+#npc-1 { background-image: url('images/npc-1.webp'); }
+#npc-2 { background-image: url('images/npc-2.webp'); }
+#npc-3 { background-image: url('images/npc-3.webp'); }
+#npc-4 { background-image: url('images/npc-4.webp'); }
+#npc-5 { background-image: url('images/npc-5.webp'); }
+#npc-6 { background-image: url('images/npc-6.webp'); }
+#npc-7 { background-image: url('images/npc-7.webp'); }
+#npc-8 { background-image: url('images/npc-8.webp'); }
+#npc-9 { background-image: url('images/npc-9.webp'); }
 
 /* 对话框 */
 #dialog-box {
@@ -58,7 +55,7 @@ body {
   color: #000; font-size: 20px; line-height: 1.7;
   padding: 20px; z-index: 10001; display: none;
   text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #dialog-box.visible { display: block; animation: dialogIn 0.35s ease-out; }
 @keyframes dialogIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -84,7 +81,7 @@ body {
   color: #000; font-size: 20px; line-height: 1.7;
   padding: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
   animation: dialogIn 0.35s ease-out;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #dialog-confirm-actions { margin-top: 16px; display: flex; gap: 16px; justify-content: center; }
 #dialog-confirm-actions button {
@@ -92,7 +89,7 @@ body {
   background: #f2f2f2; border: 2px solid #333; border-radius: 8px;
   color: #000; font-size: 17px; font-family: inherit; letter-spacing: 2px;
   transition: background 0.18s ease;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #dialog-confirm-actions button:hover { background: #dcdcdc; }
 
@@ -128,12 +125,12 @@ body {
   width: 50px; height: 60px;
   background-size: contain; background-repeat: no-repeat; background-position: center;
   z-index: 150; opacity: 0.7; transition: opacity 0.3s, transform 0.2s; display: none;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 .nav-btn:hover { filter: brightness(1.2); }
 .nav-btn.visible { display: block; }
-#nav-left  { left: 12px;  background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left: 12px;  background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* ==== 视频覆盖层 ==== */
 #video-overlay {
@@ -143,25 +140,11 @@ body {
 #video-overlay.show { display: block; }
 #video-player { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ==== NPC 详情窗口（prompt0 要求：点击 NPC4~9 弹出略小于游戏界面的窗口）==== */
-#npc-window-overlay {
-  position: absolute; top: 0; left: 0; width: 1280px; height: 720px;
-  background: rgba(0,0,0,0.65); z-index: 450; display: none;
-  align-items: center; justify-content: center;
-}
-#npc-window-overlay.show { display: flex; }
-#npc-window {
-  width: 1000px; height: 600px; background: #1a1a2e; border: 2px solid #555; border-radius: 16px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-#npc-window-img { width: 400px; height: 400px; background-size: contain; background-repeat: no-repeat; background-position: center; }
-#npc-window-text { font-size: 22px; color: #ccc; letter-spacing: 2px; margin-top: 20px; }
-
 /* ==== 物品栏 160×720 ==== */
 #ui-inventory {
   position: absolute; top: 0; right: 0;
   width: 160px; height: 720px;
-  background-image: url('images/ui-inventory-bg.png'); background-size: cover;
+  background-image: url('../shared/images/ui-inventory-bg.webp'); background-size: cover;
   border-left: 2px solid #000;
   display: flex; flex-direction: column; align-items: center;
   padding: 15px 0; gap: 15px;
@@ -175,7 +158,7 @@ body {
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center;
   border-radius: 3px;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 .inv-count {
   position: absolute; bottom: 5px; right: 8px;
@@ -198,7 +181,7 @@ body {
   transition: all 0.25s ease;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #settings-btn:hover { background: rgba(0,0,0,0.75); border-color: rgba(255,255,255,0.6); transform: rotate(30deg); }
 #settings-btn svg { width: 24px; height: 24px; fill: rgba(255,255,255,0.85); }
@@ -232,7 +215,7 @@ body {
   color: #999; font-size: 24px;
   transition: color 0.2s;
   line-height: 32px; text-align: center; padding: 0;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #settings-close-btn:hover { color: #fff; }
 .setting-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
@@ -266,7 +249,7 @@ body {
   border-radius: 10px; color: #ddd;
   font-size: 16px; letter-spacing: 1px;
   text-align: center; transition: all 0.2s ease;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #settings-link-btn:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.45); color: #fff; }
 
@@ -284,7 +267,7 @@ body {
   transition: all 0.25s ease;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #backpack-btn:hover { background: rgba(0,0,0,0.75); border-color: rgba(255,255,255,0.6); }
 #backpack-btn svg { width: 24px; height: 24px; fill: rgba(255,255,255,0.85); }
@@ -315,13 +298,63 @@ body {
   background: none; border: none;
   color: #999; font-size: 24px;
   line-height: 32px; text-align: center; padding: 0;
-  transition: color 0.2s; cursor: url('images/cursor-default.png') 2 2, auto;
+  transition: color 0.2s; cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #backpack-close-btn:hover { color: #fff; }
 #backpack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .bp-slot { aspect-ratio: 1; background: rgba(0,0,0,0.3); border-radius: 8px;
   display: flex; align-items: center; justify-content: center; }
-.bp-item { width: 100%; height: 100%; background-size: contain; background-repeat: no-repeat; background-position: center; border-radius: 6px; }
+.bp-item {
+  width: 100%; height: 100%;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+  border-radius: 6px;
+  /* 可点击查看说明：使用特殊指针，悬停时略微提亮 */
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
+  transition: filter 0.2s;
+}
+.bp-item:hover { filter: brightness(1.15); }
+
+/* ==== 背包物品说明窗口（样式与 Level3 的道具说明一致）==== */
+#item-desc-overlay {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  z-index: 500; display: none;
+  align-items: center; justify-content: center;
+}
+#item-desc-overlay.show { display: flex; }
+#item-desc-panel {
+  position: relative; width: 660px;
+  background: rgba(20, 20, 30, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 32px 36px 28px;
+  color: #e0e0e0;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  pointer-events: auto; box-sizing: border-box;
+}
+#item-desc-title {
+  text-align: left; margin-bottom: 20px;
+  font-size: 22px; font-weight: 500; letter-spacing: 2px; color: #fff;
+}
+#item-desc-body { display: flex; align-items: stretch; gap: 38px; }
+#item-desc-figure { flex: 0 0 auto; align-self: stretch; display: flex; align-items: flex-start; }
+/* Level0 的道具图是高清大图（Level3 是小图标），限制最大尺寸，避免原图把窗口撑爆 */
+#item-desc-img { display: block; width: auto; height: auto; max-width: 200px; max-height: 150px; object-fit: contain; }
+#item-desc-main { flex: 1 1 auto; display: flex; flex-direction: column; }
+#item-desc-text { flex: 1 1 auto; font-size: 17px; line-height: 1.9; color: #ddd; word-break: break-word; white-space: pre-line; }
+#item-desc-close-btn {
+  position: absolute; top: 10px; right: 16px;
+  width: 32px; height: 32px;
+  background: none; border: none;
+  color: #999; font-size: 24px;
+  transition: color 0.2s;
+  line-height: 32px; text-align: center; padding: 0;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
+}
+#item-desc-close-btn:hover { color: #fff; }
 
 /* ==== 存档按钮（left:966px，位于背包按钮左侧；与设置/背包三键等距 8px）==== */
 #saves-btn {
@@ -337,7 +370,7 @@ body {
   transition: all 0.25s ease;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #saves-btn:hover { background: rgba(0,0,0,0.75); border-color: rgba(255,255,255,0.6); }
 #saves-btn svg { width: 24px; height: 24px; fill: rgba(255,255,255,0.85); }
@@ -368,7 +401,7 @@ body {
   background: none; border: none;
   color: #999; font-size: 24px;
   line-height: 32px; text-align: center; padding: 0;
-  transition: color 0.2s; cursor: url('images/cursor-default.png') 2 2, auto;
+  transition: color 0.2s; cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 #saves-close-btn:hover { color: #fff; }
 #saves-hint {
@@ -383,7 +416,7 @@ body {
   background: rgba(0,0,0,0.35); border: 2px solid rgba(255,255,255,0.15);
   border-radius: 10px; box-sizing: border-box;
   transition: border-color 0.18s, background 0.18s;
-  cursor: url('images/cursor-grab.png') 16 16, pointer;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, pointer;
 }
 .save-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.35); }
 .save-card.selected { border-color: #c0a0ff; background: rgba(140,110,220,0.16); box-shadow: 0 0 12px rgba(160,120,255,0.35); }
@@ -406,7 +439,7 @@ body {
   display: flex; align-items: center; justify-content: center; text-align: center;
   min-height: 100px; border-style: dashed; color: rgba(255,255,255,0.3);
   font-size: 12px; line-height: 1.6; padding: 10px 14px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 .save-card.empty:hover { background: rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.15); }
 /* 「记录当前存档」＋卡片（仅 Level0 的存档窗口有） */
@@ -426,45 +459,17 @@ body {
   background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25);
   border-radius: 8px; color: #ddd; font-size: 15px; font-family: inherit; letter-spacing: 2px;
   transition: all 0.18s ease;
-  cursor: url('images/cursor-grab.png') 16 16, pointer;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, pointer;
 }
 .saves-action:hover:not(:disabled) { background: rgba(255,255,255,0.18); border-color: #fff; color: #fff; }
-.saves-action:disabled { opacity: 0.35; cursor: url('images/cursor-default.png') 2 2, auto; }
+.saves-action:disabled { opacity: 0.35; cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 .saves-action.danger:hover:not(:disabled) { background: rgba(200,70,55,0.3); border-color: #e06a55; color: #fff; }
 #saves-cancel-btn { display: none; }
 #saves-overlay.replace-mode #saves-cancel-btn { display: block; }
 
-/* ==== 道具拾取弹窗（严格模态）==== */
-#pickup-overlay {
-  position: absolute; top: 0; left: 0;
-  width: 1120px; height: 720px;
-  background: rgba(0,0,0,0.7); z-index: 350; display: none;
-  align-items: center; justify-content: center;
-}
-#pickup-overlay.visible { display: flex; }
-#pickup-panel {
-  background: #1a1a2e; border: 2px solid #555; border-radius: 16px;
-  padding: 30px 40px; width: 300px; color: #fff;
-  text-align: center;
-}
-#pickup-panel h3 { margin-bottom: 20px; font-size: 20px; letter-spacing: 2px; }
-#pickup-item-img {
-  width: 100px; height: 100px;
-  background-size: contain; background-repeat: no-repeat; background-position: center;
-  margin: 0 auto 12px;
-}
-#pickup-item-name { font-size: 16px; color: #ccc; margin-bottom: 24px; }
-#pickup-confirm-btn {
-  padding: 10px 40px;
-  border: none; border-radius: 8px;
-  color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
-  background: #7a5c3e;
-}
-#pickup-confirm-btn:hover { filter: brightness(1.2); }
-
 /* ==== 拖拽光标系统 ==== */
 /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 #drag-cursor-follower {
   position: fixed; pointer-events: none; z-index: 99999;
@@ -474,6 +479,96 @@ html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 }
 body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cyan); }
 .drop-highlight { filter: brightness(1.3) drop-shadow(0 0 6px cyan); }
+
+/* ==== 通关制作名单层（00O 播完后显示；内容固定一屏，不滚动）==== */
+#credits-screen {
+  position: absolute; top: 0; left: 0; width: 1280px; height: 720px;
+  z-index: 9000; display: none;
+  flex-direction: column;
+  padding: 72px 104px 60px;
+  background:
+    radial-gradient(circle at 22% 12%, rgba(122, 92, 62, 0.22), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(70, 58, 100, 0.18), transparent 46%),
+    #0a090d;
+  color: #e8e2d4;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
+}
+#credits-screen.show { display: flex; }
+
+#credits-body {
+  flex: 1; min-height: 0;
+  display: flex; gap: 56px;
+}
+
+#credits-left {
+  flex: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column;
+}
+#credits-scroll {
+  flex: 1; min-height: 0;
+  overflow: hidden;
+}
+
+.credits-title {
+  font-size: 30px; font-weight: 600; letter-spacing: 9px;
+  color: #f2ead8; margin: 0 0 2px;
+}
+#credits-scroll .credits-title + .credits-section-title { margin-top: 14px; }
+.credits-section-title {
+  font-size: 17px; letter-spacing: 4px; color: #c9a86a;
+  margin: 16px 0 8px; padding-bottom: 5px;
+  border-bottom: 1px solid rgba(201, 168, 106, 0.28);
+}
+.credits-row {
+  display: flex; align-items: baseline; gap: 24px;
+  margin: 4px 0; font-size: 16px; line-height: 1.45;
+}
+.credits-role {
+  width: 112px; flex-shrink: 0;
+  color: #b3a58c; letter-spacing: 3px;
+}
+.credits-names { color: #efe9dc; letter-spacing: 1px; }
+.credits-thanks {
+  font-size: 16px; line-height: 1.7; color: #efe9dc;
+  letter-spacing: 1px; margin: 2px 0 0;
+}
+
+#credits-return-btn {
+  flex-shrink: 0; align-self: center;
+  margin: 22px auto 0;
+  min-width: 220px; padding: 11px 34px;
+  background: rgba(201, 168, 106, 0.12);
+  border: 2px solid rgba(201, 168, 106, 0.6);
+  border-radius: 10px;
+  color: #f0e6cf; font-size: 17px; font-family: inherit; letter-spacing: 5px;
+  transition: all 0.2s ease;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
+}
+#credits-return-btn:hover {
+  background: rgba(201, 168, 106, 0.3);
+  border-color: #e3c98e; color: #fff;
+  box-shadow: 0 0 18px rgba(201, 168, 106, 0.25);
+}
+
+#credits-right {
+  width: 536px; flex-shrink: 0; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  gap: 56px;
+}
+.credits-qr { width: 240px; display: flex; flex-direction: column; align-items: center; }
+.credits-qr-img {
+  width: 240px; height: 240px; object-fit: cover;
+  border-radius: 14px; background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  -webkit-user-drag: none; pointer-events: none;
+}
+.credits-qr-caption {
+  margin-top: 14px; width: 100%;
+  font-size: 15px; line-height: 1.6; letter-spacing: 1px;
+  color: #cfc7b8; text-align: center;
+}
 
 /* ==== 横屏提示遮罩 ==== */
 #landscape-hint {
@@ -504,7 +599,7 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
@@ -514,17 +609,57 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 
 <!-- 音频（body 最前面） -->
 <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
-<audio id="sfx-click" src="audio/sfx-click.mp3" preload="auto"></audio>
-<audio id="sfx-dialogue" src="audio/sfx-dialogue.mp3" preload="auto"></audio>
-<audio id="sfx-nav" src="audio/sfx-nav.mp3" preload="auto"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.mp3" preload="auto"></audio>
+<audio id="sfx-click" src="../shared/audio/sfx-click.wav" preload="auto"></audio>
+<audio id="sfx-dialogue" src="../shared/audio/sfx-dialogue.wav" preload="auto"></audio>
+<audio id="sfx-nav" src="../shared/audio/sfx-nav.wav" preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
 
 <!-- 游戏容器 -->
 <div id="game-container">
 
-  <!-- 视频覆盖层（双击画面跳过；单击不跳过） -->
-  <div id="video-overlay" ondblclick="skipVideo()">
-    <video id="video-player" playsinline></video>
+  <!-- 视频覆盖层（单击尝试开启声音；双击画面跳过） -->
+  <div id="video-overlay" onclick="onVideoClick()" ondblclick="skipVideo()">
+    <video id="video-player" playsinline webkit-playsinline x5-playsinline preload="auto"></video>
+  </div>
+
+  <!-- 通关制作名单层（00O 播放结束后出现；内容固定一屏，不滚动） -->
+  <div id="credits-screen">
+    <div id="credits-body">
+      <div id="credits-left">
+        <div id="credits-scroll">
+          <div class="credits-title">制作名单</div>
+
+          <div class="credits-section-title">人类名单</div>
+          <div class="credits-row"><span class="credits-role">制作人</span><span class="credits-names">周可儿的式王子</span></div>
+          <div class="credits-row"><span class="credits-role">游戏策划</span><span class="credits-names">周可儿的式王子　WHH　吃黄瓜过大河</span></div>
+          <div class="credits-row"><span class="credits-role">程序</span><span class="credits-names">吃黄瓜过大河</span></div>
+          <div class="credits-row"><span class="credits-role">视频美术</span><span class="credits-names">WHH</span></div>
+          <div class="credits-row"><span class="credits-role">图片美术</span><span class="credits-names">WHH　yaya　ZnSO4　ZXY</span></div>
+          <div class="credits-row"><span class="credits-role">音乐</span><span class="credits-names">yaya　周可儿的式王子</span></div>
+
+          <div class="credits-section-title">非人类名单</div>
+          <div class="credits-row"><span class="credits-role">程序</span><span class="credits-names">驾驶着 Claude Code 的 DeepSeek</span></div>
+          <div class="credits-row"><span class="credits-role">视频美术</span><span class="credits-names">Tapnow</span></div>
+          <div class="credits-row"><span class="credits-role">图片美术</span><span class="credits-names">Tapnow　Gemini　ChatGPT　豆包</span></div>
+
+          <div class="credits-section-title">特别感谢</div>
+          <div class="credits-thanks">所有参加了「林克计划」的林克</div>
+        </div>
+      </div>
+
+      <div id="credits-right">
+        <div class="credits-qr">
+          <img class="credits-qr-img" src="images/credits-qr-home.webp" alt="「林克计划」主页二维码" draggable="false">
+          <div class="credits-qr-caption">「林克计划」主页</div>
+        </div>
+        <div class="credits-qr">
+          <img class="credits-qr-img" src="images/credits-qr-wechat.webp" alt="微信公众号「午夜赛博」二维码" draggable="false">
+          <div class="credits-qr-caption">微信公众号「午夜赛博」</div>
+        </div>
+      </div>
+    </div>
+
+    <button id="credits-return-btn" onclick="finishCredits()">回到主界面</button>
   </div>
 
   <!-- 场景区域 -->
@@ -643,6 +778,20 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
     </div>
   </div>
 
+  <!-- 背包物品说明窗口（点击背包中的物品弹出；点击窗口外区域或关闭键消失） -->
+  <div id="item-desc-overlay" onclick="if(event.target===this)closeItemDesc()">
+    <div id="item-desc-panel" onclick="event.stopPropagation()">
+      <button id="item-desc-close-btn" onclick="closeItemDesc()">&times;</button>
+      <div id="item-desc-body">
+        <div id="item-desc-figure"><img id="item-desc-img" alt=""></div>
+        <div id="item-desc-main">
+          <h3 id="item-desc-title"></h3>
+          <div id="item-desc-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 存档窗口（与 Demo_Hub 的存档窗口互读同一份 sessionStorage 数据） -->
   <div id="saves-overlay" onclick="if(event.target===this)toggleSaves()">
     <div id="saves-panel" onclick="event.stopPropagation()">
@@ -655,24 +804,6 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
         <button id="saves-del-btn" class="saves-action danger" disabled onclick="deleteSelectedSave()">删 除</button>
         <button id="saves-cancel-btn" class="saves-action" onclick="cancelSaveReplace()">取 消</button>
       </div>
-    </div>
-  </div>
-
-  <!-- NPC 详情窗口覆盖层（点击 NPC4~9 弹出，点击窗口外退回） -->
-  <div id="npc-window-overlay" onclick="if(event.target===this)closeNpcWindow()">
-    <div id="npc-window" onclick="event.stopPropagation()">
-      <div id="npc-window-img"></div>
-      <div id="npc-window-text">这是一个XXXX</div>
-    </div>
-  </div>
-
-  <!-- 道具拾取弹窗（严格模态） -->
-  <div id="pickup-overlay">
-    <div id="pickup-panel">
-      <h3>已回收至背包</h3>
-      <div id="pickup-item-img"></div>
-      <div id="pickup-item-name"></div>
-      <button id="pickup-confirm-btn" onclick="confirmPickup()">确 认</button>
     </div>
   </div>
 
@@ -807,10 +938,6 @@ let audioCtx = null;
 let bgmStarted = false;
 let bgmNodes = null;
 
-// 占位音频开关：当前 audio/*.mp3 为静音占位，开启后额外用 Web Audio 合成可听音效。
-// 接入真实音频后请将本开关置为 false。
-const PLACEHOLDER_SYNTH = true;
-
 // ============================================================
 // 全局常量 / 跨关卡共享存储协议
 // ============================================================
@@ -837,16 +964,16 @@ const levelToNpc = {1:2,2:3,3:4,4:5,5:6,6:7,7:8,8:9};
 // Level0 本地可展示图片的物品（其余关卡获得的物品在 Level0 用通用占位图显示）
 const KNOWN_ITEMS = { 'transport-card': true };
 // 8 个关卡通关道具 → 各关卡目录下的物品图（Level0 本地无此图，跨目录引用）
-// 文件名与各关 addBackpackItem 的 RETURN_ITEM_ID 一致，统一为 item-<id>.png
+// 文件名与各关 addBackpackItem 的 RETURN_ITEM_ID 一致，统一为 item-<id>.webp
 const BACKPACK_ITEM_IMAGES = {
-  'poetry':           '../Demo_Level1/images/item-poetry.png',
-  'helmet':           '../Demo_Level2/images/item-helmet.png',
-  'erjiyuan-final':   '../Demo_Level3/images/item-erjiyuan-final.png',
-  'stamped-postcard': '../Demo_Level4/images/item-stamped-postcard.png',
-  'ai-glasses':       '../Demo_Level5/images/item-ai-glasses.png',
-  'beat-badge':       '../Demo_Level6/images/item-beat-badge.png',
-  'polaroid':         '../Demo_Level7/images/item-polaroid.png',
-  'dog':              '../Demo_Level8/images/item-dog.png',
+  'poetry':           '../Demo_Level1/images/item-poetry.webp',
+  'helmet':           '../Demo_Level2/images/item-helmet.webp',
+  'erjiyuan-final':   '../Demo_Level3/images/item-erjiyuan-final.webp',
+  'stamped-postcard': '../Demo_Level4/images/item-stamped-postcard.webp',
+  'ai-glasses':       '../Demo_Level5/images/item-ai-glasses.webp',
+  'beat-badge':       '../Demo_Level6/images/item-beat-badge.webp',
+  'polaroid':         '../Demo_Level7/images/item-polaroid.webp',
+  'dog':              '../Demo_Level8/images/item-dog.webp',
 };
 // 关卡编号 → 通关物品 id（与各关 addBackpackItem 的 RETURN_ITEM_ID 一致）
 const LEVEL_ITEM_IDS = ['', 'poetry', 'helmet', 'erjiyuan-final', 'stamped-postcard', 'ai-glasses', 'beat-badge', 'polaroid', 'dog'];
@@ -1071,8 +1198,8 @@ function renderInventory() {
     item.className = 'inv-item';
     item.setAttribute('data-item-id', it.id);
     item.style.backgroundImage = KNOWN_ITEMS[it.id]
-      ? "url('images/item-" + it.id + ".png')"
-      : "url('images/item-placeholder.png')";
+      ? "url('images/item-" + it.id + ".webp')"
+      : "url('images/item-placeholder.webp')";
     slot.appendChild(item);
     if (it.count > 1) {
       const badge = document.createElement('span');
@@ -1091,13 +1218,13 @@ function renderInventory() {
 // ============================================================
 // 背包 API
 // ============================================================
-function addBackpackItem(id) {
-  if (state.backpack.indexOf(id) === -1 && state.backpack.length < 9) {
-    state.backpack.push(id);
-    saveSharedState();
-  }
-  renderBackpack();
+// 背包道具图片地址：优先用各关卡目录下的 item 图，其次用 Level0 本地图
+function backpackItemImageURL(id) {
+  if (BACKPACK_ITEM_IMAGES[id]) return BACKPACK_ITEM_IMAGES[id];
+  if (KNOWN_ITEMS[id]) return "images/item-" + id + ".webp";
+  return "images/item-placeholder.webp";
 }
+
 function renderBackpack() {
   const grid = document.getElementById('backpack-grid');
   grid.innerHTML = '';
@@ -1108,15 +1235,68 @@ function renderBackpack() {
       const id = state.backpack[i];
       const item = document.createElement('div');
       item.className = 'bp-item';
-      item.style.backgroundImage = BACKPACK_ITEM_IMAGES[id]
-        ? "url('" + BACKPACK_ITEM_IMAGES[id] + "')"
-        : (KNOWN_ITEMS[id]
-            ? "url('images/item-" + id + ".png')"
-            : "url('images/item-placeholder.png')");
+      item.setAttribute('data-item-id', id);
+      item.style.backgroundImage = "url('" + backpackItemImageURL(id) + "')";
+      // 鼠标左键单击：在背包层之上弹出该道具的说明窗口
+      item.addEventListener('click', function () { openBackpackItemDesc(id); });
       slot.appendChild(item);
     }
     grid.appendChild(slot);
   }
+}
+
+// ============================================================
+// 背包物品说明窗口（样式与 Level3 的道具说明一致）
+// 未配置的道具使用下方占位文案
+// ============================================================
+const ITEM_DESC = {
+  'poetry': {
+    title: '关于【诗集】',
+    text: '一本歌颂太空冒险的诗集。\n小克时常怀疑写诗只是在活用回车键，直到他发现文字倘若组合不当甚至会让人眩晕。'
+  },
+  'helmet': {
+    title: '关于【头盔】',
+    text: '一顶刚好合适的电动车头盔。\n对于古神而言，负责思考的器官是不值得保护的。'
+  },
+  'erjiyuan-final': {
+    title: '关于【宝剑】',
+    text: '一把来自某部少年漫的屠龙宝剑。\n少年后来才明白，即便是巨龙也无法让一切天翻地覆，但时间可以轻易做到。'
+  },
+  'stamped-postcard': {
+    title: '关于【盖章明信片】',
+    text: '一张盖上了盖章位置很完美的明信片。\n把一切上传变成数字信号，然后重新开始迷恋油墨和纸张。'
+  },
+  'ai-glasses': {
+    title: '关于【AI智能眼镜】',
+    text: '一副搭载了最新ai大模型的智能眼镜。\n神明示现总会借助凡人的眼睛，但现在他们的眼睛都太忙了。'
+  },
+  'beat-badge': {
+    title: '关于【智能耳机】',
+    text: '一副头戴式耳机。\n据称降噪效果特别好，即便站在克苏鲁面前也不会听到祂的低语。'
+  },
+  'polaroid': {
+    title: '关于【拍立得】',
+    text: '一台热门型号的拍立得。\n照相术曾被怀疑会夺魂摄魄，现在这是它成为媒介社会之基石的底气。'
+  },
+  'dog': {
+    title: '关于【机器狗】',
+    text: '一只由大麦公司研发的铜蛋3代机器狗。\n人类对成为造物主的迷恋，让大母神也颇为讶异。'
+  },
+};
+
+function openBackpackItemDesc(id) {
+  const d = ITEM_DESC[id] || {
+    title: '关于【道具】',
+    text: '这里是该道具的说明正文（占位）。后续补充正式文案时，直接替换标题和正文即可。'
+  };
+  document.getElementById('item-desc-title').textContent = d.title;
+  document.getElementById('item-desc-text').textContent = d.text;
+  document.getElementById('item-desc-img').src = backpackItemImageURL(id);
+  document.getElementById('item-desc-overlay').classList.add('show');
+  playSound('click');
+}
+function closeItemDesc() {
+  document.getElementById('item-desc-overlay').classList.remove('show');
 }
 function toggleBackpack() {
   document.getElementById('backpack-overlay').classList.toggle('show');
@@ -1132,12 +1312,18 @@ function toggleBackpack() {
 // ============================================================
 let dragCursorFollower = null;
 let dragState = null;
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
   if (!dragCursorFollower) {
     dragCursorFollower = document.createElement('div');
     dragCursorFollower.id = 'drag-cursor-follower';
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
     document.body.appendChild(dragCursorFollower);
+    dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
   }
 }
 function removeCursorFollower() {
@@ -1160,7 +1346,7 @@ function startManualDrag(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: none; transform: translate(-50%, -50%);
+    opacity: 0.85; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};
   `;
   document.body.appendChild(clone);
   dragState = { itemId: itemEl.getAttribute('data-item-id'), sourceEl: itemEl, startX: e.clientX, startY: e.clientY, started: false, clone };
@@ -1201,7 +1387,7 @@ let isDraggingInventory = false, invScrollStartY = 0, invScrollTop = 0;
   inv.addEventListener('mousedown', function (ev) {
     if (ev.target.classList.contains('inv-item')) return;
     isDraggingInventory = true; invScrollStartY = ev.clientY; invScrollTop = inv.scrollTop;
-    inv.style.cursor = 'url(images/cursor-grabbing.png) 16 16, grabbing';
+    inv.style.cursor = 'url(../shared/images/cursor-grabbing.png) 16 16, grabbing';
     ev.preventDefault();
   });
   document.addEventListener('mousemove', function (ev) {
@@ -1227,7 +1413,7 @@ function touchStart(ev) {
     touchGhost.style.zIndex = '9999';
     touchGhost.style.left = (touch.clientX - 40) + 'px';
     touchGhost.style.top = (touch.clientY - 40) + 'px';
-    touchGhost.style.transform = 'scale(1.1)';
+    touchGhost.style.transform = 'scale(1.1)' + dragGhostRotation();
     document.body.appendChild(touchGhost);
   }
 }
@@ -1302,24 +1488,6 @@ function loadSettings() {
 }
 
 // ============================================================
-// 道具拾取弹窗 API（模板 §6.8）
-// ============================================================
-let pendingPickupItem = null;
-function showPickupModal(itemId, itemName) {
-  pendingPickupItem = itemId;
-  document.getElementById('pickup-item-img').style.backgroundImage = "url('images/item-" + itemId + ".png')";
-  document.getElementById('pickup-item-name').textContent = itemName;
-  document.getElementById('pickup-overlay').classList.add('visible');
-}
-function confirmPickup() {
-  document.getElementById('pickup-overlay').classList.remove('visible');
-  if (pendingPickupItem) {
-    addBackpackItem(pendingPickupItem);
-    pendingPickupItem = null;
-  }
-}
-
-// ============================================================
 // 音频 API（模板 §6.6）
 // ============================================================
 function playSound(type) {
@@ -1327,23 +1495,6 @@ function playSound(type) {
   if (el) {
     try { el.volume = sfxVolume; el.currentTime = 0; el.play(); } catch (e) {}
   }
-  if (PLACEHOLDER_SYNTH) synthPlaceholder(type);
-}
-function synthPlaceholder(type) {
-  try {
-    const ctx = getAudioCtx();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    const now = ctx.currentTime;
-    const freq = { click: 880, dialogue: 520, nav: 660, collect: 1046 }[type] || 600;
-    o.type = 'sine';
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.15 * sfxVolume, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(now); o.stop(now + 0.2);
-  } catch (e) {}
 }
 function getAudioCtx() {
   if (!audioCtx) {
@@ -1382,10 +1533,44 @@ function stopBgm() {
 }
 
 // ============================================================
-// 视频覆盖层（videos/*.mp4 为正式过场视频；默认等视频自然播放结束后再切换）
+// 视频覆盖层（videos/*.mp4 为 H.264 过场视频；默认等视频自然播放结束后再切换）
 // ============================================================
 let videoOnDone = null;
 let bgmWasPlayingBeforeVideo = false;
+let videoClickTimer = null;
+
+function cancelVideoClick() {
+  clearTimeout(videoClickTimer);
+  videoClickTimer = null;
+}
+// 单击画面（非双击跳过）：在用户手势内取消静音并重播一次，解锁移动端被自动播放策略压掉的音频
+function onVideoClick() {
+  if (videoClickTimer) return;
+  videoClickTimer = setTimeout(function () {
+    videoClickTimer = null;
+    resumeVideoSound();
+  }, 280);
+}
+function resumeVideoSound() {
+  const overlay = document.getElementById('video-overlay');
+  if (!overlay || !overlay.classList.contains('show')) return;
+  const v = document.getElementById('video-player');
+  v.muted = false;
+  v.volume = 1;
+  if (v.paused) {
+    try { v.play().catch(function () {}); } catch (e) {}
+    return;
+  }
+  // 已在播放但无声：在用户手势内暂停/重播一次，让浏览器重新接管音频输出
+  try {
+    const t = v.currentTime;
+    v.pause();
+    const p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+    v.currentTime = t;
+  } catch (e) {}
+}
+
 function playVideo(name, onDone) {
   const overlay = document.getElementById('video-overlay');
   const v = document.getElementById('video-player');
@@ -1395,12 +1580,21 @@ function playVideo(name, onDone) {
   videoOnDone = onDone || null;
   v.onended = skipVideo;           // 默认等视频自然播放完毕再切换
   v.onerror = skipVideo;           // 文件缺失/无法解码时兜底，避免卡住流程
+  v.muted = false;                 // 显式取消静音（移动端可能继承上次播放的静音状态）
+  v.volume = 1;
   v.src = 'videos/' + name + '.mp4';
   overlay.classList.add('show');
-  try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
+  try {
+    v.currentTime = 0;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {});
+    }
+  } catch (e) {}
 }
 function skipVideo() {
   if (!document.getElementById('video-overlay').classList.contains('show')) return;
+  cancelVideoClick();
   const v = document.getElementById('video-player');
   v.onended = null;
   v.onerror = null;
@@ -1451,9 +1645,6 @@ function onNpc1Click() {
     showDialog('快去接着找！');
   }
 }
-function closeNpcWindow() {
-  document.getElementById('npc-window-overlay').classList.remove('show');
-}
 // 根据 Level0 背包是否已获得该关通关物品刷新 NPC 贴图（已获得 → 完成态贴图）
 function refreshNpcStates() {
   for (let n = 2; n <= 9; n++) {
@@ -1461,8 +1652,8 @@ function refreshNpcStates() {
     const el = document.getElementById('npc-' + n);
     if (!el) continue;
     el.style.backgroundImage = hasLevelItem(lvl)
-      ? "url('images/npc-" + n + "-used.png')"
-      : "url('images/npc-" + n + ".png')";
+      ? "url('images/npc-" + n + "-used.webp')"
+      : "url('images/npc-" + n + ".webp')";
   }
 }
 
@@ -1514,6 +1705,23 @@ function gotoHub() {
 }
 
 // ============================================================
+// 通关制作名单：00O 播完后先展示名单，点击「回到主界面」才回 Hub
+// ============================================================
+function showCredits() {
+  // 视频已结束/被跳过：收起视频遮罩（否则会一直挡在名单层上面）
+  document.getElementById('video-overlay').classList.remove('show');
+  document.getElementById('dialog-lock').classList.remove('show');
+  // 名单页不播放任何音乐：停掉当前 BGM，并阻止 skipVideo 在回调后恢复 BGM
+  bgmWasPlayingBeforeVideo = false;
+  stopBgm();
+  document.getElementById('credits-screen').classList.add('show');
+}
+function finishCredits() {
+  playSound('click');
+  gotoHub();
+}
+
+// ============================================================
 // 通关流程
 // ============================================================
 function startCompletionDialog() {
@@ -1541,7 +1749,7 @@ function tryReturnCard() {
   updateCompletionDropTarget();
   localStorage.removeItem(STORAGE_PREFIX + 'session');
   playSound('collect');
-  playVideo('00O', function () { gotoHub(); });
+  playVideo('00O', function () { showCredits(); });
 }
 
 // ============================================================
@@ -1780,6 +1988,24 @@ function bindUI() {
 }
 
 function initGame() {
+  // 开发预览：跳过进度加载和「直接打开 → 回 Hub」的跳转，方便快速检查。
+  //   ?preview=credits   直接查看通关制作名单
+  //   ?preview=backpack  填满 8 件道具并打开背包（点道具看说明）
+  const preview = new URLSearchParams(window.location.search).get('preview');
+  if (preview === 'credits') {
+    document.getElementById('credits-screen').classList.add('show');
+    bindUI();
+    return;
+  }
+  if (preview === 'backpack') {
+    state.backpack = ['poetry', 'helmet', 'erjiyuan-final', 'stamped-postcard',
+                      'ai-glasses', 'beat-badge', 'polaroid', 'dog'];
+    renderBackpack();
+    document.getElementById('backpack-overlay').classList.add('show');
+    bindUI();
+    return;
+  }
+
   loadSettings();
   loadSharedState();
   refreshNpcStates();

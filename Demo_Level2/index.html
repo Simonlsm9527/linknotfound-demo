@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>奠基大道中</title>
 <style>
 /* ================================================================
@@ -22,14 +23,14 @@ body {
   background: #222; overflow: hidden;
   box-shadow: 0 0 20px rgba(0,0,0,0.8);
   display: flex; flex-direction: row;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 
 /* Area Layout */
 #room-area { width: 1120px; height: 720px; position: relative; overflow: hidden; background: #444; }
 #ui-inventory {
   width: 160px; height: 720px;
-  background-image: url('images/ui-inventory-bg.png'); background-size: cover;
+  background-image: url('../shared/images/ui-inventory-bg.webp'); background-size: cover;
   border-left: 2px solid #000;
   display: flex; flex-direction: column; align-items: center;
   padding: 15px 0; gap: 15px;
@@ -42,10 +43,10 @@ body {
   width: 1120px; height: 720px;
   background-size: cover; background-position: center; background-repeat: no-repeat; }
 .room.active-room { display: block; }
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
-#room-D { background-image: url('images/room-D-bg.png'); }
+#room-A { background-image: url('images/room-A-bg.webp'); }
+#room-B { background-image: url('images/room-B-bg.webp'); }
+#room-C { background-image: url('images/room-C-bg.webp'); }
+#room-D { background-image: url('images/room-D-bg.webp'); }
 
 /* Lane markers (scene furniture: vertical road dividers) */
 .lane-marker {
@@ -72,7 +73,7 @@ body {
 /* NPC1 (city hero) — right 1/3，高度缩小 40%（720→432），底部与画面底部相切 */
 #entity-npc1 {
   left: 760px; top: 288px; width: 360px; height: 432px; z-index: 50;
-  background-image: url('images/npc-1.png');
+  background-image: url('images/npc-1.webp');
 }
 body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
 
@@ -82,7 +83,7 @@ body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
 /* Red flag pick-up item in room C */
 #entity-flag {
   width: 56px; height: 56px; left: 1056px; top: 332px; z-index: 70; display: none;
-  background-image: url('images/item-redflag.png');
+  background-image: url('images/item-redflag.webp');
 }
 
 /* Vehicles (NPC2/3/4 moving obstacles) */
@@ -146,8 +147,8 @@ body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
 }
 .nav-btn:hover { filter: brightness(1.2); }
 .nav-btn.visible { display: block; }
-#nav-left  { left: 12px;  background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left: 12px;  background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* Virtual Joystick (mobile) */
 #joystick {
@@ -175,7 +176,7 @@ body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center;
   border-radius: 3px;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 .inv-count {
   position: absolute; bottom: 5px; right: 8px;
@@ -353,7 +354,7 @@ body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
 .bp-item {
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 
 /* Pickup Modal */
@@ -379,13 +380,13 @@ body.dragging #entity-npc1[data-drop-target] { filter: brightness(1.25); }
 #pickup-confirm-btn {
   padding: 10px 40px;
   border: none; border-radius: 8px;
-  background: #4a9eff; color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
+  background: #4a9eff; color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
 }
 #pickup-confirm-btn:hover { filter: brightness(1.2); }
 
 /* Drag System */
 /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 #drag-cursor-follower {
   position: fixed; pointer-events: none; z-index: 99999;
@@ -430,7 +431,7 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
@@ -457,14 +458,14 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 
 <!-- Audio -->
 <audio id="bgm" src="audio/bgm.wav" loop preload="none"></audio>
-<audio id="sfx-click"   src="audio/sfx-click.wav"   preload="auto"></audio>
-<audio id="sfx-nav"     src="audio/sfx-nav.wav"     preload="auto"></audio>
-<audio id="sfx-dialog"  src="audio/sfx-dialog.wav"  preload="auto"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.wav" preload="auto"></audio>
-<audio id="sfx-pickup"  src="audio/sfx-pickup.wav"  preload="auto"></audio>
-<audio id="sfx-drop"    src="audio/sfx-drop.wav"    preload="auto"></audio>
-<audio id="sfx-fail"    src="audio/sfx-fail.wav"    preload="auto"></audio>
-<audio id="sfx-success" src="audio/sfx-success.wav" preload="auto"></audio>
+<audio id="sfx-click"   src="../shared/audio/sfx-click.wav"   preload="auto"></audio>
+<audio id="sfx-nav"     src="../shared/audio/sfx-nav.wav"     preload="auto"></audio>
+<audio id="sfx-dialog"  src="../shared/audio/sfx-dialogue.wav"  preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
+<audio id="sfx-pickup"  src="../shared/audio/sfx-pickup.wav"  preload="auto"></audio>
+<audio id="sfx-drop"    src="../shared/audio/sfx-drop.wav"    preload="auto"></audio>
+<audio id="sfx-fail"    src="../shared/audio/sfx-fail.wav"    preload="auto"></audio>
+<audio id="sfx-success" src="../shared/audio/sfx-success.wav" preload="auto"></audio>
 
 <!-- Game Container -->
 <div id="game-container">
@@ -902,7 +903,7 @@ function showDialogPersistent(text, callback) {
   const box = document.getElementById('dialog-box');
   box.textContent = text;
   box.classList.add('visible');
-  box.style.cursor = "url('images/cursor-default.png') 2 2, auto";
+  box.style.cursor = "url('../shared/images/cursor-default.png') 2 2, auto";
   playSound('dialog');
   state.dialogActive = true;
   dialogClickCallback = callback;
@@ -980,7 +981,7 @@ function renderInventory() {
     const itemDiv = document.createElement('div');
     itemDiv.className = 'inv-item';
     itemDiv.setAttribute('data-item-id', item.id);
-    itemDiv.style.backgroundImage = "url('images/item-" + item.id + ".png')";
+    itemDiv.style.backgroundImage = "url('images/item-" + item.id + ".webp')";
     itemDiv.addEventListener('mousedown', startManualDrag);
     itemDiv.addEventListener('touchstart', touchStart, { passive: false });
     slot.appendChild(itemDiv);
@@ -1002,8 +1003,8 @@ const RETURN_ITEM_ID = 'helmet';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -1040,7 +1041,7 @@ function renderBackpack() {
       const itemDiv = document.createElement('div');
       itemDiv.className = 'bp-item';
       itemDiv.setAttribute('data-item-id', state.backpack[i]);
-      itemDiv.style.backgroundImage = "url('images/item-" + state.backpack[i] + ".png')";
+      itemDiv.style.backgroundImage = "url('images/item-" + state.backpack[i] + ".webp')";
       itemDiv.addEventListener('mousedown', startManualDrag);
       itemDiv.addEventListener('touchstart', touchStart, { passive: false });
       slot.appendChild(itemDiv);
@@ -1106,7 +1107,7 @@ let pendingPickupItem = null;
 
 function showPickupModal(itemId, itemName) {
   pendingPickupItem = itemId;
-  document.getElementById('pickup-item-img').style.backgroundImage = "url('images/item-" + itemId + ".png')";
+  document.getElementById('pickup-item-img').style.backgroundImage = "url('images/item-" + itemId + ".webp')";
   document.getElementById('pickup-item-name').textContent = itemName;
   document.getElementById('pickup-overlay').classList.add('visible');
   playSound('pickup');
@@ -1221,7 +1222,7 @@ function setupVehicles(room) {
       el.style.width = VEHICLE_W + 'px';
       el.style.height = VEHICLE_H + 'px';
       // NPC2/3/4 按行驶方向使用不同贴图：dir=-1 自底向上 → up；dir=1 自顶向下 → down
-      el.style.backgroundImage = "url('images/npc-" + type + ((lane.dir === -1) ? '-up' : '-down') + ".png')";
+      el.style.backgroundImage = "url('images/npc-" + type + ((lane.dir === -1) ? '-up' : '-down') + ".webp')";
       container.appendChild(el);
       v.el = el;
       state.vehicles.push(v);
@@ -1236,8 +1237,8 @@ function renderPlayer() {
   state.playerEl.style.display = 'block';
   state.playerEl.style.transform = 'translate3d(' + (state.playerX - PLAYER_SIZE / 2) + 'px, ' + (state.playerY - PLAYER_SIZE / 2) + 'px, 0)';
   state.playerEl.style.backgroundImage = (state.playerFacing === 'right')
-    ? "url('images/player-right.png')"
-    : "url('images/player-left.png')";
+    ? "url('images/player-right.webp')"
+    : "url('images/player-left.webp')";
 }
 
 function setFacing(f) {
@@ -1563,12 +1564,18 @@ let dragCursorFollower = null;
 let dragState = null;
 let justDragged = false;   // 拖拽结束后短暂抑制随之而来的 click
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
   if (!dragCursorFollower) {
     dragCursorFollower = document.createElement('div');
     dragCursorFollower.id = 'drag-cursor-follower';
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
     document.body.appendChild(dragCursorFollower);
+    dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
   }
 }
 function removeCursorFollower() { if (dragCursorFollower) { dragCursorFollower.remove(); dragCursorFollower = null; } }
@@ -1597,7 +1604,7 @@ function startManualDrag(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: none; transform: translate(-50%, -50%);
+    opacity: 0.85; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};
   `;
   document.body.appendChild(clone);
   dragState = { itemId: itemId, sourceEl: itemEl, startX: e.clientX, startY: e.clientY, started: false, clone: clone };
@@ -1648,7 +1655,7 @@ function touchStart(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: block; transform: translate(-50%, -50%);
+    opacity: 0.85; display: block; transform: translate(-50%, -50%)${dragGhostRotation()};
     left: ${touch.clientX}px; top: ${touch.clientY}px;
   `;
   document.body.appendChild(clone);
@@ -1689,7 +1696,7 @@ document.addEventListener('touchend', function(e) {
   inv.addEventListener('mousedown', function(ev) {
     if (ev.target.classList.contains('inv-item')) return;
     isDragging = true; startY = ev.clientY; scrollTop = inv.scrollTop;
-    inv.style.cursor = "url('images/cursor-grabbing.png') 16 16, grabbing";
+    inv.style.cursor = "url('../shared/images/cursor-grabbing.png') 16 16, grabbing";
     ev.preventDefault();
   });
   document.addEventListener('mousemove', function(ev) {

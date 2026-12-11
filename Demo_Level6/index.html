@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>噪起来堕落街</title>
 <style>
 /* ============================================================
@@ -26,14 +27,14 @@ body {
   width: 1280px; height: 720px;
   background: #222; overflow: hidden;
   box-shadow: 0 0 20px rgba(0,0,0,0.8);
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 
 /* ---------- 3.2 区域划分 ---------- */
 #room-area { width: 1120px; height: 720px; position: relative; overflow: hidden; background: #444; }
 #ui-inventory {
   width: 160px; height: 720px;
-  background-image: url('images/ui-inventory-bg.png'); background-size: cover;
+  background-image: url('../shared/images/ui-inventory-bg.webp'); background-size: cover;
   border-left: 2px solid #000;
   display: flex; flex-direction: column; align-items: center;
   padding: 15px 0; gap: 15px;
@@ -46,10 +47,10 @@ body {
   width: 1120px; height: 720px;
   background-size: cover; background-position: center; background-repeat: no-repeat; }
 .room.active-room { display: block; }
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
-#room-D { background-image: url('images/room-D-bg.png'); }
+#room-A { background-image: url('images/room-A-bg.webp'); }
+#room-B { background-image: url('images/room-B-bg.webp'); }
+#room-C { background-image: url('images/room-C-bg.webp'); }
+#room-D { background-image: url('images/room-D-bg.webp'); }
 
 /* ---------- 3.4 实体基类 ---------- */
 .entity {
@@ -61,10 +62,10 @@ body {
 
 /* ---------- NPC 实体（占位图，几何：左侧 1/3，373×560，底边贴地） ---------- */
 .npc { left: 66px; top: 160px; width: 373px; height: 560px; z-index: 10; }
-#npc-1 { background-image: url('images/npc-1.png'); }
-#npc-2 { background-image: url('images/npc-2.png'); }
-#npc-3 { background-image: url('images/npc-3.png'); }
-#npc-4 { background-image: url('images/npc-4.png'); }
+#npc-1 { background-image: url('images/npc-1.webp'); }
+#npc-2 { background-image: url('images/npc-2.webp'); }
+#npc-3 { background-image: url('images/npc-3.webp'); }
+#npc-4 { background-image: url('images/npc-4.webp'); }
 
 /* ---------- 声音气泡实体（可点可拖，占位图，方形） ---------- */
 .bubble { z-index: 12; touch-action: none; }
@@ -127,8 +128,8 @@ body {
 }
 .nav-btn:hover { filter: brightness(1.2); }
 .nav-btn.visible { display: block; }
-#nav-left  { left: 12px;  background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left: 12px;  background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* ---------- 3.7 物品栏 ---------- */
 .inv-slot { width: 120px; height: 120px; background: rgba(0,0,0,0.3);
@@ -139,7 +140,7 @@ body {
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center;
   border-radius: 3px;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 .inv-count {
   position: absolute; bottom: 5px; right: 8px;
@@ -319,7 +320,7 @@ body {
   padding: 10px 40px;
   border: none; border-radius: 8px;
   background: #4a9eff;
-  color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
+  color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
   transition: filter 0.2s;
 }
 #pickup-confirm-btn:hover { filter: brightness(1.2); }
@@ -353,14 +354,14 @@ body {
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
 
 /* ---------- 4. 自定义鼠标指针系统 ---------- */
 /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 #drag-cursor-follower {
   position: fixed; pointer-events: none; z-index: 99999;
@@ -391,12 +392,12 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 <body>
 
 <!-- ========== 音频（放在 body 最前面） ========== -->
-<audio id="sfx-click" src="audio/sfx-click.mp3" preload="auto"></audio>
-<audio id="sfx-nav" src="audio/sfx-nav.mp3" preload="auto"></audio>
-<audio id="sfx-dialogue" src="audio/sfx-dialogue.mp3" preload="auto"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.mp3" preload="auto"></audio>
-<audio id="sfx-wrong" src="audio/sfx-wrong.mp3" preload="auto"></audio>
-<audio id="sfx-win" src="audio/sfx-win.mp3" preload="auto"></audio>
+<audio id="sfx-click" src="../shared/audio/sfx-click.wav" preload="auto"></audio>
+<audio id="sfx-nav" src="../shared/audio/sfx-nav.wav" preload="auto"></audio>
+<audio id="sfx-dialogue" src="../shared/audio/sfx-dialogue.wav" preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
+<audio id="sfx-wrong" src="../shared/audio/sfx-wrong.mp3" preload="auto"></audio>
+<audio id="sfx-win" src="../shared/audio/sfx-win.mp3" preload="auto"></audio>
 <!-- 参考音频 -->
 <audio id="au-ref1" src="audio/ref1.mp3" preload="auto"></audio>
 <audio id="au-ref2" src="audio/ref2.mp3" preload="auto"></audio>
@@ -763,7 +764,7 @@ function renderInventory() {
     if (it) {
       const item = document.createElement('div');
       item.className = 'inv-item';
-      item.style.backgroundImage = "url('images/item-" + it.id + ".png')";
+      item.style.backgroundImage = "url('images/item-" + it.id + ".webp')";
       item.setAttribute('data-item-id', it.id);
       slot.appendChild(item);
       if (it.count > 1) {
@@ -787,8 +788,8 @@ const RETURN_ITEM_ID = 'beat-badge';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -824,7 +825,7 @@ function renderBackpack() {
     if (id) {
       const item = document.createElement('div');
       item.className = 'bp-item';
-      item.style.backgroundImage = "url('images/item-" + id + ".png')";
+      item.style.backgroundImage = "url('images/item-" + id + ".webp')";
       slot.appendChild(item);
     }
     grid.appendChild(slot);
@@ -955,7 +956,7 @@ function loadSettings() {
 let pendingPickupItem = null;
 function showPickupModal(itemId, itemName) {
   pendingPickupItem = itemId;
-  $('pickup-item-img').style.backgroundImage = "url('images/item-" + itemId + ".png')";
+  $('pickup-item-img').style.backgroundImage = "url('images/item-" + itemId + ".webp')";
   $('pickup-item-name').textContent = itemName;
   $('pickup-overlay').classList.add('visible');
 }
@@ -1093,7 +1094,7 @@ function layoutRoom(roomKey) {
     el.style.top = fy + 'px';
     // 每个房间的音乐气泡共用同一张贴图（四个房间各不相同）
     const roomBubbleImg = { A: 'bubble-a1', B: 'bubble-b1', C: 'bubble-c1', D: 'bubble-d1' }[roomKey];
-    el.style.backgroundImage = "url('images/" + roomBubbleImg + ".png')";
+    el.style.backgroundImage = "url('images/" + roomBubbleImg + ".webp')";
     roomEl.appendChild(el);
     bindBubble(el, roomKey, b);
   });
@@ -1111,12 +1112,18 @@ function bindBubble(el, roomKey, bubble) {
 let dragCursorFollower = null;
 let dragState = null;
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
   if (!dragCursorFollower) {
     dragCursorFollower = document.createElement('div');
     dragCursorFollower.id = 'drag-cursor-follower';
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
     document.body.appendChild(dragCursorFollower);
+    dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
   }
 }
 function removeCursorFollower() { if (dragCursorFollower) { dragCursorFollower.remove(); dragCursorFollower = null; } }
@@ -1139,7 +1146,7 @@ function startBubbleDrag(e) {
     width: ${el.offsetWidth}px; height: ${el.offsetHeight}px;
     background-image: ${el.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.9; display: none; transform: translate(-50%, -50%);`;
+    opacity: 0.9; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};`;
   document.body.appendChild(clone);
   dragState = {
     roomKey: el.closest('.room').id.replace('room-', ''),
@@ -1221,7 +1228,7 @@ function bubbleTouchMove(ev) {
     touchGhostEl.style.width = el.offsetWidth + 'px';
     touchGhostEl.style.height = el.offsetHeight + 'px';
     touchGhostEl.style.opacity = '0.9';
-    touchGhostEl.style.transform = 'translate(-50%,-50%)';
+    touchGhostEl.style.transform = 'translate(-50%,-50%)' + dragGhostRotation();
     document.body.appendChild(touchGhostEl);
     document.body.classList.add('dragging');
     ensureCursorFollower();

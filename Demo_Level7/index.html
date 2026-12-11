@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>椰树大教堂</title>
 <style>
 /* ========== 自定义鼠标指针 ========== */
@@ -10,16 +11,16 @@
 
 /* 1. 游戏容器默认指针 — 箭头 */
 #game-container {
-    cursor: url('images/cursor-default.png') 2 2, auto;
+    cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 
 /* 2. 可拖拽物品 — 张开手（grab 回退） */
 .inv-item {
-    cursor: url('images/cursor-grab.png') 16 16, grab;
+    cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 
 /* 3. 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 
 /* 3. 拖拽进行中 — 隐藏系统光标 */
 html.dragging,
@@ -110,9 +111,9 @@ body {
 }
 .room.active-room { display: block; }
 
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
+#room-A { background-image: url('images/room-A-bg.webp'); }
+#room-B { background-image: url('images/room-B-bg.webp'); }
+#room-C { background-image: url('images/room-C-bg.webp'); }
 
 /* ============================================================
    ENTITIES (base)
@@ -138,27 +139,27 @@ body {
 #entity-statue {
   left: 180px; bottom: 0;
   width: 320px; height: 480px;
-  background-image: url('images/npc-statue.png');
+  background-image: url('images/npc-statue.webp');
   z-index: 2;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 #entity-statue.drop-highlight {
   filter: brightness(1.3);
 }
 #entity-statue.offered {
-  background-image: url('images/npc-statue-offered.png');
+  background-image: url('images/npc-statue-offered.webp');
 }
 
 /* Coconut ground entities — scattered around statue base */
 .entity-coconut {
   width: 40px; height: 40px;
-  background-image: url('images/item-coconut.png');
+  background-image: url('images/item-coconut.webp');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   z-index: 3;
   transition: transform 0.2s, filter 0.2s;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
   
 }
 .entity-coconut:hover {
@@ -180,10 +181,10 @@ body {
 
 /* 5 Nuns on pews — scattered */
 .entity-nun {
-  background-image: url('images/npc-nun.png');
+  background-image: url('images/npc-nun.webp');
   z-index: 2;
   transition: transform 0.2s, filter 0.2s;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 .entity-nun:hover {
   filter: brightness(1.2);
@@ -191,7 +192,7 @@ body {
 /* 修女5立绘对话期间（尚未去过 roomC），修女1–4 点击无效：
    撤掉手型与悬停高亮，避免出现「看着能点、点了没反应」的假交互 */
 .entity-nun.locked {
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 .entity-nun.locked:hover {
   filter: none;
@@ -208,7 +209,7 @@ body {
   left: 50%; top:406px;
   transform: translate(-50%, -50%);
   width: 175px; height: 350px;
-  background-image: url('images/npc-center.png');
+  background-image: url('images/npc-center.webp');
   border-radius: 8px;
   z-index: 5;
 }
@@ -226,14 +227,14 @@ body {
   left: 50%; top: 180px;
   transform: translateX(-50%);
   width: 300px; height: 450px;
-  background-image: url('images/npc-nun-full.png');
+  background-image: url('images/npc-nun-full.webp');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   z-index: 180;
 }
 #entity-nun-full.visible { display: block; }
-#entity-nun-full.clickable { transition: filter 0.2s; cursor: url('images/cursor-grab.png') 16 16, grab; }
+#entity-nun-full.clickable { transition: filter 0.2s; cursor: url('../shared/images/cursor-grab.png') 16 16, grab; }
 #entity-nun-full.clickable:hover { filter: brightness(1.2); }
 
 /* ============================================================
@@ -267,7 +268,7 @@ body {
   background-position: center;
   border: none;
   background-color: transparent;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   z-index: 3;
   user-select: none;
   opacity: 0.75;
@@ -339,7 +340,7 @@ body {
 }
 .coco-indicator {
   width: 50px; height: 50px;
-  background-image: url('images/coconut-unlit.png');
+  background-image: url('images/coconut-unlit.webp');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -347,7 +348,7 @@ body {
   transition: all 0.5s;
 }
 .coco-indicator.lit {
-  background-image: url('images/coconut-lit.png');
+  background-image: url('images/coconut-lit.webp');
   opacity: 1;
   box-shadow: 0 0 12px 3px rgba(255, 215, 0, 0.6);
   animation: coconutGlow 1.5s ease-in-out infinite;
@@ -369,7 +370,7 @@ body {
   font-size: 22px;
   font-weight: bold;
   letter-spacing: 4px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: all 0.3s;
   z-index: 3;
 }
@@ -477,15 +478,15 @@ body {
 }
 .nav-btn.visible { display: block; }
 
-#nav-left  { left:  12px; background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left:  12px; background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* ============================================================
    INVENTORY — 160×720
    ============================================================ */
 #ui-inventory {
   width: 160px; height: 720px;
-  background-image: url('images/ui-inventory-bg.png');
+  background-image: url('../shared/images/ui-inventory-bg.webp');
   background-size: cover;
   display: flex;
   flex-direction: column;
@@ -825,7 +826,7 @@ body {
 #pickup-confirm-btn {
   padding: 10px 40px;
   background: #1eb045; border: none; border-radius: 8px;
-  color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
+  color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px;
 }
 #pickup-confirm-btn:hover { background: #137736; }
 
@@ -866,7 +867,7 @@ body {
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
@@ -895,14 +896,14 @@ body {
      AUDIO ELEMENTS
      ============================================================ -->
 <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.mp3" preload="auto"></audio>
-<audio id="sfx-drop" src="audio/sfx-drop.mp3" preload="auto"></audio>
-<audio id="sfx-dialogue" src="audio/sfx-dialogue.mp3" preload="auto"></audio>
-<audio id="sfx-success" src="audio/sfx-success.mp3" preload="auto"></audio>
-<audio id="sfx-error" src="audio/sfx-error.mp3" preload="auto"></audio>
-<audio id="sfx-complete" src="audio/sfx-complete.mp3" preload="auto"></audio>
-<audio id="sfx-click" src="audio/sfx-click.mp3" preload="auto"></audio>
-<audio id="sfx-nav" src="audio/sfx-nav.mp3" preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
+<audio id="sfx-drop" src="../shared/audio/sfx-drop.wav" preload="auto"></audio>
+<audio id="sfx-dialogue" src="../shared/audio/sfx-dialogue.wav" preload="auto"></audio>
+<audio id="sfx-success" src="../shared/audio/sfx-success.wav" preload="auto"></audio>
+<audio id="sfx-error" src="../shared/audio/sfx-fail.wav" preload="auto"></audio>
+<audio id="sfx-complete" src="../shared/audio/sfx-success.wav" preload="auto"></audio>
+<audio id="sfx-click" src="../shared/audio/sfx-click.wav" preload="auto"></audio>
+<audio id="sfx-nav" src="../shared/audio/sfx-nav.wav" preload="auto"></audio>
 
 <!-- ============================================================
      GAME CONTAINER
@@ -970,21 +971,21 @@ body {
         <div id="dress-model">
           <!-- 头部 -->
           <div class="dress-part-row">
-            <button class="dress-arrow" onclick="cycleDressPart('head', -1)" style="background-image: url('images/dress-arrow-left.png');"></button>
-            <div id="dress-head" class="dress-part" style="background-image: url('images/dress-head-1.png');"></div>
-            <button class="dress-arrow" onclick="cycleDressPart('head', 1)" style="background-image: url('images/dress-arrow-right.png');"></button>
+            <button class="dress-arrow" onclick="cycleDressPart('head', -1)" style="background-image: url('images/dress-arrow-left.webp');"></button>
+            <div id="dress-head" class="dress-part" style="background-image: url('images/dress-head-1.webp');"></div>
+            <button class="dress-arrow" onclick="cycleDressPart('head', 1)" style="background-image: url('images/dress-arrow-right.webp');"></button>
           </div>
           <!-- 上身 -->
           <div class="dress-part-row">
-            <button class="dress-arrow" onclick="cycleDressPart('upper', -1)" style="background-image: url('images/dress-arrow-left.png');"></button>
-            <div id="dress-upper" class="dress-part" style="background-image: url('images/dress-upper-1.png');"></div>
-            <button class="dress-arrow" onclick="cycleDressPart('upper', 1)" style="background-image: url('images/dress-arrow-right.png');"></button>
+            <button class="dress-arrow" onclick="cycleDressPart('upper', -1)" style="background-image: url('images/dress-arrow-left.webp');"></button>
+            <div id="dress-upper" class="dress-part" style="background-image: url('images/dress-upper-1.webp');"></div>
+            <button class="dress-arrow" onclick="cycleDressPart('upper', 1)" style="background-image: url('images/dress-arrow-right.webp');"></button>
           </div>
           <!-- 下身 -->
           <div class="dress-part-row">
-            <button class="dress-arrow" onclick="cycleDressPart('lower', -1)" style="background-image: url('images/dress-arrow-left.png');"></button>
-            <div id="dress-lower" class="dress-part" style="background-image: url('images/dress-lower-1.png');"></div>
-            <button class="dress-arrow" onclick="cycleDressPart('lower', 1)" style="background-image: url('images/dress-arrow-right.png');"></button>
+            <button class="dress-arrow" onclick="cycleDressPart('lower', -1)" style="background-image: url('images/dress-arrow-left.webp');"></button>
+            <div id="dress-lower" class="dress-part" style="background-image: url('images/dress-lower-1.webp');"></div>
+            <button class="dress-arrow" onclick="cycleDressPart('lower', 1)" style="background-image: url('images/dress-arrow-right.webp');"></button>
           </div>
         </div>
       </div>
@@ -1479,7 +1480,7 @@ function renderInventory() {
 
     const item = document.createElement('div');
     item.className = 'inv-item';
-    item.style.backgroundImage = `url('images/item-${entry.id}.png')`;
+    item.style.backgroundImage = `url('images/item-${entry.id}.webp')`;
     item.setAttribute('data-item-id', entry.id);
     item.onmousedown = startManualDrag;       // 手动拖拽入口（非 HTML5 原生 Drag API）
     // Mobile touch-drag support
@@ -1509,19 +1510,25 @@ function renderInventory() {
 let dragCursorFollower = null;
 let dragState = null;
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
     if (!dragCursorFollower) {
         dragCursorFollower = document.createElement('div');
         dragCursorFollower.id = 'drag-cursor-follower';
-        dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+        dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
         document.body.appendChild(dragCursorFollower);
+        dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
     }
 }
 
 function updateFollowerCursor(overDropTarget) {
     if (!dragCursorFollower) return;
     // 拖拽过程中始终显示抓取光标，不因悬停目标而改变
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
 }
 
 function removeCursorFollower() {
@@ -1560,7 +1567,7 @@ function startManualDrag(e) {
         background-size: contain; background-repeat: no-repeat;
         background-position: center;
         opacity: 0.85; display: none;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%)${dragGhostRotation()};
     `;
     document.body.appendChild(clone);
 
@@ -1685,7 +1692,7 @@ let invScrollTop = 0;
     isDraggingInventory = true;
     invScrollStartY = ev.clientY;
     invScrollTop = inv.scrollTop;
-    inv.style.cursor = 'url(images/cursor-grabbing.png) 16 16, grabbing';
+    inv.style.cursor = 'url(../shared/images/cursor-grabbing.png) 16 16, grabbing';
     ev.preventDefault();
   });
 
@@ -1723,7 +1730,7 @@ function touchStart(ev) {
     touchGhost.style.zIndex = '9999';
     touchGhost.style.left = (touch.clientX - 40) + 'px';
     touchGhost.style.top = (touch.clientY - 40) + 'px';
-    touchGhost.style.transform = 'scale(1.1)';
+    touchGhost.style.transform = 'scale(1.1)' + dragGhostRotation();
     document.body.appendChild(touchGhost);
   }
 }
@@ -2097,9 +2104,9 @@ function updateDressDisplay() {
   const uSet = getActualSet('upper') + 1;
   const lSet = getActualSet('lower') + 1;
 
-  headEl.style.backgroundImage  = `url('images/dress-head-${hSet}.png')`;
-  upperEl.style.backgroundImage = `url('images/dress-upper-${uSet}.png')`;
-  lowerEl.style.backgroundImage = `url('images/dress-lower-${lSet}.png')`;
+  headEl.style.backgroundImage  = `url('images/dress-head-${hSet}.webp')`;
+  upperEl.style.backgroundImage = `url('images/dress-upper-${uSet}.webp')`;
+  lowerEl.style.backgroundImage = `url('images/dress-lower-${lSet}.webp')`;
 }
 
 /** Update coconut indicators lit state — 7 sets */
@@ -2170,7 +2177,7 @@ function submitOutfit() {
 function showPickupModal(itemId, itemName) {
   state.pendingPickupItem = itemId;
   const overlay = document.getElementById('pickup-overlay');
-  document.getElementById('pickup-item-img').style.backgroundImage = `url('images/item-${itemId}.png')`;
+  document.getElementById('pickup-item-img').style.backgroundImage = `url('images/item-${itemId}.webp')`;
   document.getElementById('pickup-item-name').textContent = itemName;
   overlay.classList.add('visible');
 }
@@ -2193,8 +2200,8 @@ const RETURN_ITEM_ID = 'polaroid';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -2228,7 +2235,7 @@ function renderBackpack() {
     if (i >= slots.length) return;
     const item = document.createElement('div');
     item.className = 'bp-item';
-    item.style.backgroundImage = `url('images/item-${id}.png')`;
+    item.style.backgroundImage = `url('images/item-${id}.webp')`;
     slots[i].appendChild(item);
     slots[i].classList.add('filled');
   });

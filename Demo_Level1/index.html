@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../shared/font.css">
 <title>丰施街区</title>
 <style>
 /* ================================================================
@@ -22,14 +23,14 @@ body {
   background: #222; overflow: hidden;
   box-shadow: 0 0 20px rgba(0,0,0,0.8);
   display: flex; flex-direction: row;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
 }
 
 /* Area Layout */
 #room-area { width: 1120px; height: 720px; position: relative; overflow: hidden; background: #444; }
 #ui-inventory {
   width: 160px; height: 720px;
-  background-image: url('images/ui-inventory-bg.png'); background-size: cover;
+  background-image: url('../shared/images/ui-inventory-bg.webp'); background-size: cover;
   border-left: 2px solid #000;
   display: flex; flex-direction: column; align-items: center;
   padding: 15px 0; gap: 15px;
@@ -42,10 +43,8 @@ body {
   width: 1120px; height: 720px;
   background-size: cover; background-position: center; background-repeat: no-repeat; }
 .room.active-room { display: block; }
-#room-A { background-image: url('images/room-A-bg.png'); }
-#room-B { background-image: url('images/room-B-bg.png'); }
-#room-C { background-image: url('images/room-C-bg.png'); }
-#room-D { background-image: url('images/room-D-bg.png'); }
+#room-A, #room-B, #room-C { background-image: url('images/room-bg.webp'); }
+#room-D { background-image: url('images/room-D-bg.webp'); }
 
 /* Entities */
 .entity {
@@ -97,8 +96,8 @@ body {
 }
 .nav-btn:hover { filter: brightness(1.2); }
 .nav-btn.visible { display: block; }
-#nav-left  { left: 12px;  background-image: url('images/nav-left.png'); }
-#nav-right { right: 12px; background-image: url('images/nav-right.png'); }
+#nav-left  { left: 12px;  background-image: url('../shared/images/nav-left.webp'); }
+#nav-right { right: 12px; background-image: url('../shared/images/nav-right.webp'); }
 
 /* Inventory Slots */
 .inv-slot { width: 120px; height: 120px; background: rgba(0,0,0,0.3);
@@ -109,7 +108,7 @@ body {
   width: 100%; height: 100%;
   background-size: contain; background-repeat: no-repeat; background-position: center;
   border-radius: 3px;
-  cursor: url('images/cursor-grab.png') 16 16, grab;
+  cursor: url('../shared/images/cursor-grab.png') 16 16, grab;
 }
 .inv-count {
   position: absolute; bottom: 5px; right: 8px;
@@ -396,7 +395,7 @@ body {
 #pickup-panel h3 { margin-bottom: 20px; font-size: 20px; letter-spacing: 2px; }
 #pickup-item-img { width: 100px; height: 100px; background-size: contain; background-repeat: no-repeat; background-position: center; margin: 0 auto 12px; }
 #pickup-item-name { font-size: 16px; color: #ccc; margin-bottom: 24px; }
-#pickup-confirm-btn { padding: 10px 40px; border: none; border-radius: 8px; background: #4a9eff; color: #fff; font-size: 15px; cursor: url('images/cursor-default.png') 2 2, auto; letter-spacing: 2px; }
+#pickup-confirm-btn { padding: 10px 40px; border: none; border-radius: 8px; background: #4a9eff; color: #fff; font-size: 15px; cursor: url('../shared/images/cursor-default.png') 2 2, auto; letter-spacing: 2px; }
 #pickup-confirm-btn:hover { filter: brightness(1.2); }
 
 /* ================================================================
@@ -451,7 +450,7 @@ body {
 #puzzle-note-img {
   width: 400px; height: 200px;
   background-size: contain; background-repeat: no-repeat; background-position: center;
-  background-image: url('images/item-note-expanded.png');
+  background-image: url('images/item-note-expanded.webp');
 }
 #puzzle-title { font-size: 18px; letter-spacing: 2px; color: #ccc; }
 #puzzle-slots {
@@ -481,7 +480,7 @@ body {
    DRAG SYSTEM
    ================================================================ */
 /* 统一：原生控件（<button>、滑块等）不继承自定义指针，这里显式指定 */
-button, input[type="range"] { cursor: url('images/cursor-default.png') 2 2, auto; }
+button, input[type="range"] { cursor: url('../shared/images/cursor-default.png') 2 2, auto; }
 html.dragging, body.dragging, body.dragging * { cursor: none !important; }
 #drag-cursor-follower {
   position: fixed; pointer-events: none; z-index: 99999;
@@ -526,7 +525,7 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
   color: #ddd;
   font-size: 15px;
   letter-spacing: 2px;
-  cursor: url('images/cursor-default.png') 2 2, auto;
+  cursor: url('../shared/images/cursor-default.png') 2 2, auto;
   transition: background 0.2s, color 0.2s;
 }
 #landscape-hint-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
@@ -553,12 +552,12 @@ body.dragging .drag-over-target { filter: brightness(1.3) drop-shadow(0 0 6px cy
 
 <!-- Audio -->
 <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
-<audio id="sfx-collect" src="audio/sfx-collect.mp3" preload="auto"></audio>
-<audio id="sfx-nav" src="audio/sfx-nav.wav" preload="auto"></audio>
-<audio id="sfx-click" src="audio/sfx-click.wav" preload="auto"></audio>
-<audio id="sfx-dialog" src="audio/sfx-dialog.wav" preload="auto"></audio>
-<audio id="sfx-pickup" src="audio/sfx-pickup.wav" preload="auto"></audio>
-<audio id="sfx-drop" src="audio/sfx-drop.wav" preload="auto"></audio>
+<audio id="sfx-collect" src="../shared/audio/sfx-collect.wav" preload="auto"></audio>
+<audio id="sfx-nav" src="../shared/audio/sfx-nav.wav" preload="auto"></audio>
+<audio id="sfx-click" src="../shared/audio/sfx-click.wav" preload="auto"></audio>
+<audio id="sfx-dialog" src="../shared/audio/sfx-dialogue.wav" preload="auto"></audio>
+<audio id="sfx-pickup" src="../shared/audio/sfx-pickup.wav" preload="auto"></audio>
+<audio id="sfx-drop" src="../shared/audio/sfx-drop.wav" preload="auto"></audio>
 
 <!-- Game Container -->
 <div id="game-container">
@@ -838,16 +837,16 @@ const rooms = ['A', 'B', 'C', 'D'];
 
 // 10 poster designs
 const POSTER_DESIGNS = [
-  { id: '3x4-01', ratio: '3x4', src: 'images/poster-3x4-01.png' },
-  { id: '3x4-02', ratio: '3x4', src: 'images/poster-3x4-02.png' },
-  { id: '3x4-03', ratio: '3x4', src: 'images/poster-3x4-03.png' },
-  { id: '3x4-04', ratio: '3x4', src: 'images/poster-3x4-04.png' },
-  { id: '3x4-05', ratio: '3x4', src: 'images/poster-3x4-05.png' },
-  { id: '4x3-01', ratio: '4x3', src: 'images/poster-4x3-01.png' },
-  { id: '4x3-02', ratio: '4x3', src: 'images/poster-4x3-02.png' },
-  { id: '4x3-03', ratio: '4x3', src: 'images/poster-4x3-03.png' },
-  { id: '4x3-04', ratio: '4x3', src: 'images/poster-4x3-04.png' },
-  { id: '4x3-05', ratio: '4x3', src: 'images/poster-4x3-05.png' },
+  { id: '3x4-01', ratio: '3x4', src: 'images/poster-3x4-01.webp' },
+  { id: '3x4-02', ratio: '3x4', src: 'images/poster-3x4-02.webp' },
+  { id: '3x4-03', ratio: '3x4', src: 'images/poster-3x4-03.webp' },
+  { id: '3x4-04', ratio: '3x4', src: 'images/poster-3x4-04.webp' },
+  { id: '3x4-05', ratio: '3x4', src: 'images/poster-3x4-05.webp' },
+  { id: '4x3-01', ratio: '4x3', src: 'images/poster-4x3-01.webp' },
+  { id: '4x3-02', ratio: '4x3', src: 'images/poster-4x3-02.webp' },
+  { id: '4x3-03', ratio: '4x3', src: 'images/poster-4x3-03.webp' },
+  { id: '4x3-04', ratio: '4x3', src: 'images/poster-4x3-04.webp' },
+  { id: '4x3-05', ratio: '4x3', src: 'images/poster-4x3-05.webp' },
 ];
 
 // Hidden items: { room -> { posterId -> itemId } }
@@ -910,10 +909,10 @@ const ROOM_POSTERS = {
 
 // NPC configs
 const NPC_CONFIGS = {
-  'A': { id: 'npc-oldman', src: 'images/npc-oldman.png', x: 10, y: 250, w: 235, h: 470, speechId: 'speech-npc1' },
-  'B': { id: 'npc-trashcan', src: 'images/npc-trashcan.png', x: 436, y: 472, w: 248, h: 248, speechId: 'speech-npc2' },
-  'C': { id: 'npc-bear', src: 'images/npc-bear.png', x: 10, y: 180, w: 540, h: 540, speechId: 'speech-npc3' },
-  'D': { id: 'npc-mushroom', src: 'images/npc-mushroom.png', x: 428, y: 555, w: 165, h: 165, speechId: 'speech-npc4' },
+  'A': { id: 'npc-oldman', src: 'images/npc-oldman.webp', x: 10, y: 250, w: 235, h: 470, speechId: 'speech-npc1' },
+  'B': { id: 'npc-trashcan', src: 'images/npc-trashcan.webp', x: 436, y: 472, w: 248, h: 248, speechId: 'speech-npc2' },
+  'C': { id: 'npc-bear', src: 'images/npc-bear.webp', x: 10, y: 180, w: 540, h: 540, speechId: 'speech-npc3' },
+  'D': { id: 'npc-mushroom', src: 'images/npc-mushroom.webp', x: 428, y: 555, w: 165, h: 165, speechId: 'speech-npc4' },
 };
 
 // Puzzle solution order
@@ -1010,7 +1009,7 @@ function showDialogPersistent(text, callback) {
   const box = document.getElementById('dialog-box');
   box.textContent = text;
   box.classList.add('visible');
-  box.style.cursor = "url('images/cursor-default.png') 2 2, auto";
+  box.style.cursor = "url('../shared/images/cursor-default.png') 2 2, auto";
   playSound('dialog');
   dialogClickCallback = callback;
   // 统一：对话框不自动消失，点击对话框范围区域后才消失并执行后续
@@ -1065,7 +1064,7 @@ function renderInventory() {
     const itemDiv = document.createElement('div');
     itemDiv.className = 'inv-item';
     itemDiv.setAttribute('data-item-id', item.id);
-    itemDiv.style.backgroundImage = `url('images/item-${item.id}.png')`;
+    itemDiv.style.backgroundImage = `url('images/item-${item.id}.webp')`;
     itemDiv.addEventListener('mousedown', startManualDrag);
     itemDiv.addEventListener('touchstart', touchStart, { passive: false });
     itemDiv.addEventListener('click', function(e) {
@@ -1098,8 +1097,8 @@ const RETURN_ITEM_ID = 'poetry';
 function updateReturnBtn() {
   const btn = document.getElementById('return-btn');
   if (!btn) return;
-  let has = false;
-  try { const s = JSON.parse(localStorage.getItem('linkgame_backpack') || '[]'); has = s.indexOf(RETURN_ITEM_ID) !== -1; } catch (e) {}
+  // 只以本局是否拿到关底道具为准；共享 backpack 可能残留上一次通关的记录
+  const has = state.backpack.indexOf(RETURN_ITEM_ID) !== -1;
   btn.style.display = has ? 'flex' : 'none';
 }
 
@@ -1137,7 +1136,7 @@ function renderBackpack() {
       const itemDiv = document.createElement('div');
       itemDiv.className = 'bp-item';
       itemDiv.setAttribute('data-item-id', items[i]);
-      itemDiv.style.backgroundImage = `url('images/item-${items[i]}.png')`;
+      itemDiv.style.backgroundImage = `url('images/item-${items[i]}.webp')`;
       itemDiv.addEventListener('mousedown', startManualDrag);
       itemDiv.addEventListener('touchstart', touchStart, { passive: false });
       slot.appendChild(itemDiv);
@@ -1190,7 +1189,7 @@ let pendingPickupItem = null;
 
 function showPickupModal(itemId, itemName) {
   pendingPickupItem = itemId;
-  document.getElementById('pickup-item-img').style.backgroundImage = `url('images/item-${itemId}.png')`;
+  document.getElementById('pickup-item-img').style.backgroundImage = `url('images/item-${itemId}.webp')`;
   document.getElementById('pickup-item-name').textContent = itemName;
   document.getElementById('pickup-overlay').classList.add('visible');
   playSound('pickup');
@@ -1270,7 +1269,7 @@ function renderPosters(roomName) {
       position: absolute;
       left: ${p.x}px; top: ${p.y}px;
       width: ${p.w}px; height: ${p.h}px;
-      background-image: url('images/poster-${p.posterId}.png');
+      background-image: url('images/poster-${p.posterId}.webp');
       background-size: contain; background-repeat: no-repeat; background-position: center;
       z-index: ${p.z};
     `;
@@ -1278,7 +1277,12 @@ function renderPosters(roomName) {
       if (state.imageViewerActive) return;
       if (dragState && dragState.started) return;
       // roomA 无隐藏字 / roomB~D 该场景的字已全部找齐：点击直接弹出提示，不再放大显示
-      if (roomItemsAllCollected(roomName)) { showDialog('这里应该没有你要找的，去其他场景看看吧！'); return; }
+      if (roomItemsAllCollected(roomName)) {
+        // room1（roomA）：还没从 NPC 那里拿到纸条时，点击海报不触发提示
+        if (roomName === 'A' && !state.hasNote) return;
+        showDialog('这里应该没有你要找的，去其他场景看看吧！');
+        return;
+      }
       openImageViewer(p.posterId, roomName);
     });
     roomEl.appendChild(posterEl);
@@ -1349,7 +1353,7 @@ function openImageViewer(posterId, roomName) {
   } else {
     img.classList.add('poster-4x3');
   }
-  img.style.backgroundImage = `url('images/poster-${posterId}.png')`;
+  img.style.backgroundImage = `url('images/poster-${posterId}.webp')`;
   // Check for hidden item
   const hiddenItems = HIDDEN_ITEMS[roomName];
   if (hiddenItems && hiddenItems[posterId]) {
@@ -1364,9 +1368,9 @@ function openImageViewer(posterId, roomName) {
       const ZONE_OFFSETS = { 'luan': { dx: -25, dy: -15 }, 'hua': { dx: 113, dy: 204 }, 'yan': { dx: 80, dy: -150 }, 'ren': { dx: -130, dy: 80 }, 'mi': { dx: 30, dy: -100 } };
       const off = ZONE_OFFSETS[itemId] || { dx: 0, dy: 0 };
       if (design.ratio === '3x4') {
-        zone.style.cssText = 'position:absolute; width:64px; height:36px; left:' + (127 + off.dx) + 'px; top:' + (180 + off.dy) + 'px; background-image:url(images/hidden-zone-' + itemId + '.png); background-size:contain; background-repeat:no-repeat;';
+        zone.style.cssText = 'position:absolute; width:64px; height:36px; left:' + (127 + off.dx) + 'px; top:' + (180 + off.dy) + 'px; background-image:url(images/hidden-zone-' + itemId + '.webp); background-size:contain; background-repeat:no-repeat;';
       } else {
-        zone.style.cssText = 'position:absolute; width:64px; height:36px; left:' + (180 + off.dx) + 'px; top:' + (127 + off.dy) + 'px; background-image:url(images/hidden-zone-' + itemId + '.png); background-size:contain; background-repeat:no-repeat;';
+        zone.style.cssText = 'position:absolute; width:64px; height:36px; left:' + (180 + off.dx) + 'px; top:' + (127 + off.dy) + 'px; background-image:url(images/hidden-zone-' + itemId + '.webp); background-size:contain; background-repeat:no-repeat;';
       }
       zone.addEventListener('click', function(e) {
         e.stopPropagation();
@@ -1394,7 +1398,7 @@ function openNoteViewer() {
   const viewer = document.getElementById('image-viewer-overlay');
   const img = document.getElementById('image-viewer-img');
   img.className = 'note-view';
-  img.style.backgroundImage = "url('images/item-note-expanded.png')";
+  img.style.backgroundImage = "url('images/item-note-expanded.webp')";
   viewer.classList.add('visible');
 }
 
@@ -1590,7 +1594,7 @@ function renderPuzzleSlots() {
       const itemDiv = document.createElement('div');
       itemDiv.className = 'puzzle-slot-item';
       itemDiv.setAttribute('data-item-id', state.puzzleSlots[i]);
-      itemDiv.style.backgroundImage = `url('images/item-${state.puzzleSlots[i]}.png')`;
+      itemDiv.style.backgroundImage = `url('images/item-${state.puzzleSlots[i]}.webp')`;
       // Allow removing from slot
       itemDiv.addEventListener('mousedown', function(e) {
         e.stopPropagation();
@@ -1642,12 +1646,18 @@ function checkPuzzleSolution() {
 let dragCursorFollower = null;
 let dragState = null;
 
+// 移动端强制横屏时，游戏画面整体旋转了 90°；拖拽虚影和跟随光标要同步旋转，保持与画面同向
+function dragGhostRotation() {
+  return (window.deviceInfo && deviceInfo.isMobileDevice && deviceInfo.isPortrait) ? ' rotate(90deg)' : '';
+}
+
 function ensureCursorFollower() {
   if (!dragCursorFollower) {
     dragCursorFollower = document.createElement('div');
     dragCursorFollower.id = 'drag-cursor-follower';
-    dragCursorFollower.style.backgroundImage = "url('images/cursor-grabbing.png')";
+    dragCursorFollower.style.backgroundImage = "url('../shared/images/cursor-grabbing.png')";
     document.body.appendChild(dragCursorFollower);
+    dragCursorFollower.style.transform = 'translate(-16px, -16px)' + dragGhostRotation();
   }
 }
 function removeCursorFollower() { if (dragCursorFollower) { dragCursorFollower.remove(); dragCursorFollower = null; } }
@@ -1671,7 +1681,7 @@ function startManualDrag(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: none; transform: translate(-50%, -50%);
+    opacity: 0.85; display: none; transform: translate(-50%, -50%)${dragGhostRotation()};
   `;
   document.body.appendChild(clone);
   dragState = { itemId, sourceEl: itemEl, startX: e.clientX, startY: e.clientY, started: false, clone };
@@ -1722,7 +1732,7 @@ function touchStart(e) {
     width: ${itemEl.offsetWidth}px; height: ${itemEl.offsetHeight}px;
     background-image: ${itemEl.style.backgroundImage};
     background-size: contain; background-repeat: no-repeat; background-position: center;
-    opacity: 0.85; display: block; transform: translate(-50%, -50%);
+    opacity: 0.85; display: block; transform: translate(-50%, -50%)${dragGhostRotation()};
     left: ${touch.clientX}px; top: ${touch.clientY}px;
   `;
   document.body.appendChild(clone);
@@ -1763,7 +1773,7 @@ document.addEventListener('touchend', function(e) {
   inv.addEventListener('mousedown', function(ev) {
     if (ev.target.classList.contains('inv-item')) return;
     isDragging = true; startY = ev.clientY; scrollTop = inv.scrollTop;
-    inv.style.cursor = "url('images/cursor-grabbing.png') 16 16, grabbing";
+    inv.style.cursor = "url('../shared/images/cursor-grabbing.png') 16 16, grabbing";
     ev.preventDefault();
   });
   document.addEventListener('mousemove', function(ev) {
